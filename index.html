@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e6">
+<meta name="description" content="Sol de Nit · Pizza romana fina i cruixent a Port de la Selva. Feta per compartir.">
+<title>Sol de Nit — Pizza romana per compartir</title>
+<style>
+html,body{background:#f5f0e6;color:#171713}
+:root{--ink:#171713;--paper:#f5f0e6;--tomato:#d84a32;--olive:#727b49;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif;--u:1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit}
+::selection{background:var(--tomato);color:#fff}
+.stage{height:100svh;min-height:620px;max-height:1000px;position:relative;overflow:hidden;background:var(--tone);isolation:isolate;transition:background .65s ease}
+.slides{position:absolute;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;z-index:0;background:var(--tone);clip-path:inset(0);will-change:clip-path}
+.slide.active{visibility:visible;z-index:2}
+.slide.incoming{visibility:visible;z-index:1}
+.slide[data-tone="0"]{--tone:#f5f0e6;--accent:#d84a32;--soft:#e9dfcf}
+.slide[data-tone="1"]{--tone:#e8e9dc;--accent:#727b49;--soft:#d9ddc9}
+.slide[data-tone="2"]{--tone:#efd6c9;--accent:#b94a36;--soft:#e6c1ae}
+.slide[data-tone="3"]{--tone:#e7e0d1;--accent:#727b49;--soft:#d6cbb7}
+.frame{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.giant{position:absolute;z-index:0;left:50%;top:48%;transform:translate(-50%,-50%);font:italic 400 clamp(118px,24vw,360px)/.76 var(--serif);letter-spacing:-.085em;white-space:nowrap;color:#fff9;pointer-events:none;user-select:none}
+.giant small{display:block;font:10px var(--sans);letter-spacing:.3em;text-align:center;color:var(--ink);opacity:.62;margin-top:26px}
+.product{position:absolute;z-index:2;width:min(49vw,610px);height:auto;left:50%;top:49%;transform:translate(-50%,-50%);filter:drop-shadow(0 42px 32px #32271b35);will-change:transform}
+.pizza{transform-origin:350px 350px;animation:idle-turn 16s ease-in-out infinite}
+.pizza .base{fill:url(#crust);stroke:#a96835;stroke-width:16}
+.pizza .rim{fill:none;stroke:#f6d79a;stroke-width:9;stroke-dasharray:3 10;opacity:.8}
+.pizza .cheese{fill:url(#cheese);stroke:#e6bd70;stroke-width:4}
+.floating{position:absolute;z-index:3;width:clamp(54px,8vw,116px);height:auto;filter:drop-shadow(0 14px 12px #35271822);will-change:transform}
+.f1{left:22%;top:22%;animation:bob-a 5.2s ease-in-out infinite}
+.f2{right:20%;top:25%;animation:bob-b 6s ease-in-out infinite}
+.f3{left:24%;bottom:18%;animation:bob-c 5.6s ease-in-out infinite}
+.f4{right:22%;bottom:16%;animation:bob-a 6.4s ease-in-out infinite reverse}
+.product-shadow{position:absolute;z-index:1;left:50%;top:73%;width:min(42vw,520px);height:50px;transform:translateX(-50%);border-radius:50%;background:#4b35221c;filter:blur(20px)}
+.copy{position:absolute;z-index:4;left:clamp(24px,7vw,110px);bottom:clamp(92px,13vh,130px);max-width:380px;color:var(--ink)}
+.index{font:italic 17px var(--serif);color:var(--accent);letter-spacing:.06em}
+.copy h1{font:400 clamp(42px,5vw,76px)/.87 var(--serif);letter-spacing:-.065em;margin:12px 0 15px;max-width:420px}
+.copy h1 em{color:var(--accent);font-weight:400}
+.copy p{font:17px/1.45 var(--serif);color:#514e45;max-width:310px;margin:0}
+.topbar{position:absolute;z-index:10;left:0;right:0;top:0;padding:clamp(22px,3vw,42px) clamp(24px,5vw,76px);display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.brand-mark{width:38px;height:38px;border:1px solid var(--tomato);border-radius:50%;display:grid;place-items:center;color:var(--tomato);font:italic 24px var(--serif)}
+.nav{display:flex;align-items:center;gap:clamp(16px,3vw,42px);font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.nav a{text-decoration:none;position:relative;padding:8px 0}
+.nav a:after{content:"";position:absolute;bottom:2px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover:after,.nav a:focus-visible:after{transform:scaleX(1)}
+.slide-tabs{position:absolute;z-index:12;left:50%;top:clamp(90px,13vh,132px);transform:translateX(-50%);display:flex;gap:clamp(12px,3vw,42px);white-space:nowrap}
+.tab{border:0;background:none;color:#514e45;cursor:pointer;padding:8px 0;font:italic 16px var(--serif);opacity:.58;position:relative}
+.tab:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--tomato);transition:right .45s}
+.tab[aria-current="true"]{opacity:1;color:var(--ink)}
+.tab[aria-current="true"]:after{right:0}
+.bottom-ui{position:absolute;z-index:12;left:clamp(24px,5vw,76px);right:clamp(24px,5vw,76px);bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.bottom-ui>*{pointer-events:auto}
+.slide-count{font:italic 16px var(--serif);color:var(--ink)}
+.slide-count span{font:10px var(--sans);letter-spacing:.18em;margin-left:10px;text-transform:uppercase}
+.arrows{display:flex;gap:10px}
+.arrow{width:48px;height:48px;border:1px solid #17171355;border-radius:50%;background:#f5f0e655;backdrop-filter:blur(8px);color:var(--ink);font-size:21px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.arrow:hover{background:var(--ink);color:var(--paper);transform:scale(1.05)}
+.shop-link{position:absolute;z-index:12;right:clamp(24px,7vw,110px);bottom:clamp(98px,13vh,135px);display:inline-flex;align-items:center;gap:15px;text-decoration:none;background:var(--ink);color:var(--paper);border-radius:99px;padding:13px 17px 13px 22px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;transition:background .25s,transform .25s}
+.shop-link:hover{background:var(--tomato);transform:translateY(-3px)}
+.shop-link b{width:25px;height:25px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-size:16px}
+.wipe{position:absolute;z-index:8;inset:0;background:var(--tone);pointer-events:none;transform:translateX(100%)}
+@keyframes idle-turn{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-9px)}}
+@keyframes bob-a{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(0,-18px,0) rotate(5deg)}}
+@keyframes bob-b{0%,100%{transform:translate3d(0,0,0) rotate(9deg)}50%{transform:translate3d(0,14px,0) rotate(-6deg)}}
+@keyframes bob-c{0%,100%{transform:translate3d(0,0,0) rotate(4deg)}50%{transform:translate3d(0,-12px,0) rotate(-9deg)}}
+@keyframes arrive{from{opacity:0;transform:translateX(10%) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes leave{to{opacity:.15;transform:translateX(-9%) scale(.97)}}
+@media(max-width:760px){
+.stage{height:100svh;min-height:700px;max-height:none}
+.topbar{padding:18px 20px}.brand{font-size:11px;gap:8px}.brand-mark{width:32px;height:32px;font-size:20px}
+.nav{gap:14px;font-size:8px}.nav a:last-child{display:none}
+.slide-tabs{top:82px;gap:18px}.tab{font-size:14px}
+.giant{top:37%;font-size:clamp(88px,24vw,180px)}
+.product{width:min(88vw,470px);top:39%}
+.product-shadow{top:60%;width:70vw}
+.floating{width:clamp(48px,15vw,78px)}
+.f1{left:7%;top:25%}.f2{right:7%;top:28%}.f3{left:9%;bottom:33%}.f4{right:8%;bottom:31%}
+.copy{left:24px;bottom:112px;max-width:75%}
+.copy h1{font-size:clamp(39px,10vw,58px);margin:8px 0 9px}
+.copy p{font-size:15px;max-width:270px}
+.shop-link{right:20px;bottom:36px;padding:11px 13px 11px 16px;font-size:8px}
+.bottom-ui{left:20px;right:20px;bottom:34px}.arrow{width:42px;height:42px}
+.slide-count{font-size:14px}.slide-count span{font-size:8px}
+}
+@media(max-width:390px){.copy{max-width:80%;bottom:106px}.copy p{max-width:230px}.shop-link{bottom:28px}.bottom-ui{bottom:27px}.slide-tabs{gap:12px}.tab{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Supporting editorial sections */
+.story{background:var(--paper);padding:clamp(80px,12vw,160px) max(24px,calc((100vw - 1180px)/2));display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.story .eyebrow{font-size:10px;letter-spacing:.2em;color:var(--olive);text-transform:uppercase}
+.story h2{font:400 clamp(48px,6vw,82px)/.9 var(--serif);letter-spacing:-.065em;margin:22px 0}
+.story h2 em{color:var(--tomato);font-weight:400}
+.story p{font:19px/1.55 var(--serif);color:#5d594f;max-width:470px}
+.story-art{aspect-ratio:1/1;display:grid;place-items:center;background:#e9dfcf;position:relative;overflow:hidden}
+.story-art:before{content:"";width:68%;aspect-ratio:1;border:1px solid #727b4970;border-radius:50%;position:absolute}
+.story-art span{font:italic clamp(34px,4vw,56px)/.9 var(--serif);color:var(--tomato);text-align:center;transform:rotate(-8deg);z-index:1}
+.story-dark{background:var(--ink);color:var(--paper)}
+.story-dark p{color:#d4cfc3}.story-dark .eyebrow{color:#c2c69a}
+footer{background:var(--ink);color:var(--paper);padding:48px max(24px,calc((100vw - 1180px)/2)) 26px}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot strong{font:30px var(--serif)}.foot small{font-size:12px;line-height:1.8;color:#c9c3b6}
+.legal{margin-top:34px;padding-top:18px;border-top:1px solid #ffffff35;display:flex;gap:20px;flex-wrap:wrap;font-size:11px}
+.cookie{position:fixed;z-index:30;bottom:14px;left:50%;transform:translateX(-50%);width:min(650px,calc(100% - 28px));background:var(--ink);color:var(--paper);padding:13px 15px;display:flex;gap:16px;align-items:center;box-shadow:0 10px 40px #0003;font-size:12px;line-height:1.45}
+.cookie button,.dialog-close{background:var(--tomato);color:#fff;border:0;padding:10px 14px;font-weight:bold;cursor:pointer;flex-shrink:0}
+dialog{max-width:700px;width:calc(100% - 32px);max-height:80vh;border:1px solid #aaa;background:var(--paper);color:var(--ink);padding:30px;line-height:1.6}
+dialog::backdrop{background:#17171399}dialog h2{font:36px var(--serif)}
+@media(max-width:760px){.story{grid-template-columns:1fr;gap:28px;padding:76px 24px}.story-art{max-height:320px}footer{padding:40px 24px 24px}.cookie{align-items:flex-start;font-size:11px}.cookie button{padding:9px 10px}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage" id="inici" aria-label="Sol de Nit, pizza romana">
+<div class="slides" id="slides">
+<article class="slide active" data-tone="0" aria-hidden="false">
+<div class="frame">
+<div class="giant" data-layer="word">ROMANA<small>PORT DE LA SELVA · PIZZA PER COMPARTIR</small></div>
+<div class="product-shadow" data-layer="shadow"></div>
+<svg class="product" data-layer="product" viewBox="0 0 700 700" role="img" aria-label="Pizza romana il·lustrada, fina i cruixent">
+<defs>
+<radialGradient id="crust" cx="38%" cy="30%"><stop offset="0" stop-color="#f8dca4"/><stop offset=".7" stop-color="#d89a50"/><stop offset="1" stop-color="#a96835"/></radialGradient>
+<radialGradient id="cheese" cx="38%" cy="35%"><stop offset="0" stop-color="#fff0b5"/><stop offset="1" stop-color="#eacb79"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g class="pizza">
+<circle cx="350" cy="350" r="258" fill="#60452e" opacity=".12"/>
+<circle class="base" cx="350" cy="340" r="238"/>
+<circle class="rim" cx="350" cy="340" r="220"/>
+<path class="cheese" d="M350 121C472 121 569 218 570 340S472 559 350 559 130 462 130 340 228 121 350 121Z"/>
+<g fill="#c94d32" stroke="#a93425" stroke-width="5"><circle cx="253" cy="233" r="34"/><circle cx="421" cy="220" r="30"/><circle cx="478" cy="376" r="34"/><circle cx="285" cy="438" r="27"/></g>
+<g fill="#ef9971" opacity=".7"><circle cx="245" cy="224" r="10"/><circle cx="414" cy="211" r="9"/><circle cx="469" cy="367" r="10"/></g>
+<g fill="#343a24"><ellipse cx="350" cy="280" rx="26" ry="17" transform="rotate(-20 350 280)"/><ellipse cx="210" cy="360" rx="23" ry="16" transform="rotate(18 210 360)"/><ellipse cx="382" cy="455" rx="25" ry="16" transform="rotate(-13 382 455)"/><ellipse cx="453" cy="292" rx="19" ry="13"/></g>
+<g fill="#e6c47b"><ellipse cx="350" cy="280" rx="8" ry="5"/><ellipse cx="210" cy="360" rx="7" ry="5"/><ellipse cx="382" cy="455" rx="8" ry="5"/></g>
+<g fill="#727b49" stroke="#46502d" stroke-width="3"><path d="M350 245q-42-34-65-7 25 36 65 7Z"/><path d="M352 244q10-47 48-40-7 39-48 40Z"/><path d="M290 390q-36-23-53 8 33 23 53-8Z"/><path d="M420 410q18-40 52-28-15 38-52 28Z"/></g>
+<g fill="#fff1c8" opacity=".55"><circle cx="300" cy="305" r="5"/><circle cx="440" cy="330" r="4"/><circle cx="320" cy="480" r="4"/><circle cx="250" cy="400" r="3"/><circle cx="400" cy="250" r="4"/></g>
+</g></svg>
+<svg class="floating f1" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#d84a32"/><circle cx="39" cy="39" r="10" fill="#f3a27e" opacity=".65"/></svg>
+<svg class="floating f2" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="39" ry="24" fill="#343a24" transform="rotate(-28 50 50)"/><ellipse cx="50" cy="50" rx="12" ry="7" fill="#e8d39b" transform="rotate(-28 50 50)"/></svg>
+<svg class="floating f3" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12Q18 20 24 55q8 33 26 34 18-1 26-34Q82 20 50 12Z" fill="#727b49"/><path d="M50 20Q49 50 50 82" stroke="#d7d7a4" stroke-width="3" fill="none"/></svg>
+<svg class="floating f4" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 61 36 91 40 68 60 74 90 50 75 26 90 32 60 9 40 39 36Z" fill="#e4a64d"/></svg>
+</div>
+<div class="copy" data-layer="copy"><div class="index">01 / L'essència</div><h1>Una bona pizza.<br><em>Una gran nit.</em></h1><p>Massa fina, vores daurades i aquell plaer senzill de posar-la al mig de la taula.</p></div>
+<a class="shop-link" href="#pizza">Descobreix Sol de Nit <b>↗</b></a>
+</article>
+<article class="slide" data-tone="1" aria-hidden="true">
+<div class="frame">
+<div class="giant" data-layer="word">CRUIXENT<small>TEXTURA LLEUGERA · VORA DAURADA</small></div>
+<div class="product-shadow" data-layer="shadow"></div>
+<svg class="product" data-layer="product" viewBox="0 0 700 700" aria-hidden="true"><g class="pizza"><use href="#pizza-master"/></g></svg>
+<svg class="floating f1" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12Q18 20 24 55q8 33 26 34 18-1 26-34Q82 20 50 12Z" fill="#727b49"/></svg>
+<svg class="floating f2" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#d84a32"/></svg>
+<svg class="floating f3" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="39" ry="24" fill="#343a24"/><ellipse cx="50" cy="50" rx="12" ry="7" fill="#e8d39b"/></svg>
+</div>
+<div class="copy" data-layer="copy"><div class="index">02 / La textura</div><h1>Fina de base.<br><em>Gran de gust.</em></h1><p>Una base lleugera i cruixent, amb vores daurades. El plaer és a cada tall.</p></div>
+<a class="shop-link" href="#pizza">Descobreix la pizza <b>↗</b></a>
+</article>
+<article class="slide" data-tone="2" aria-hidden="true">
+<div class="frame">
+<div class="giant" data-layer="word">TOMÀQUET<small>COLOR · FRESCOR · EQUILIBRI</small></div>
+<div class="product-shadow" data-layer="shadow"></div>
+<svg class="product" data-layer="product" viewBox="0 0 700 700" aria-hidden="true"><g class="pizza"><use href="#pizza-master"/></g></svg>
+<svg class="floating f1" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#d84a32"/><path d="M50 14q-8-12-19-7 7 11 19 10q12-14 23-6-10 14-23 13" fill="#727b49"/></svg>
+<svg class="floating f2" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#d84a32"/></svg>
+<svg class="floating f3" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12Q18 20 24 55q8 33 26 34 18-1 26-34Q82 20 50 12Z" fill="#727b49"/></svg>
+</div>
+<div class="copy" data-layer="copy"><div class="index">03 / El caràcter</div><h1>El gust de<br><em>compartir.</em></h1><p>Una pizza al centre, bons ingredients i el plaer de fer-la rodar entre tots.</p></div>
+<a class="shop-link" href="#pizza">Descobreix la pizza <b>↗</b></a>
+</article>
+<article class="slide" data-tone="3" aria-hidden="true">
+<div class="frame">
+<div class="giant" data-layer="word">JUNTS<small>UNA TAULA · UNA BONA NIT</small></div>
+<div class="product-shadow" data-layer="shadow"></div>
+<svg class="product" data-layer="product" viewBox="0 0 700 700" aria-hidden="true"><g class="pizza"><use href="#pizza-master"/></g></svg>
+<svg class="floating f1" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#d84a32"/></svg>
+<svg class="floating f2" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="39" ry="24" fill="#343a24"/><ellipse cx="50" cy="50" rx="12" ry="7" fill="#e8d39b"/></svg>
+<svg class="floating f3" data-layer="fruit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12Q18 20 24 55q8 33 26 34 18-1 26-34Q82 20 50 12Z" fill="#727b49"/></svg>
+</div>
+<div class="copy" data-layer="copy"><div class="index">04 / La manera</div><h1>Al mig de la taula.<br><em>Tothom a prop.</em></h1><p>Tallar, tastar i passar el plat. La pizza és encara millor quan es comparteix.</p></div>
+<a class="shop-link" href="#pizza">Vine a compartir <b>↗</b></a>
+</article>
+</div>
+<div class="topbar"><a class="brand" href="#inici"><span class="brand-mark">S</span>Sol de Nit</a><nav class="nav" aria-label="Navegació principal"><a href="#pizza">La pizza</a><a href="#filosofia">La filosofia</a><a href="#visita">Port de la Selva</a></nav></div>
+<div class="slide-tabs" role="group" aria-label="Escenes de Sol de Nit"><button class="tab" data-go="0" aria-current="true">L'essència</button><button class="tab" data-go="1" aria-current="false">La textura</button><button class="tab" data-go="2" aria-current="false">El caràcter</button><button class="tab" data-go="3" aria-current="false">Compartir</button></div>
+<div class="bottom-ui"><div class="slide-count" id="slide-count">01 <span>de 04 · Sol de Nit</span></div><div class="arrows"><button class="arrow" data-dir="-1" aria-label="Escena anterior">←</button><button class="arrow" data-dir="1" aria-label="Escena següent">→</button></div></div>
+</section>
+<section class="story" id="pizza"><div><div class="eyebrow">La nostra pizza</div><h2>Fina de base.<br><em>Gran de gust.</em></h2><p>La pizza romana és una manera especial de reunir-nos: una base fina, cruixent i lleugera, pensada per tallar, tastar i gaudir-la al centre de la taula.</p></div><div class="story-art"><span>feta per<br>compartir</span></div></section>
+<section class="story story-dark" id="filosofia"><div><div class="eyebrow">La filosofia</div><h2>La pizza al mig.<br><em>Tothom a prop.</em></h2></div><div><p>Ens agrada que les coses siguin senzilles: una bona pizza, una taula compartida i temps per gaudir de la nit. Sense presses. Amb bona companyia.</p></div></section>
+<section class="story" id="visita"><div><div class="eyebrow">Ens trobem?</div><h2>La nit té gust<br>de <em>pizza.</em></h2><p>Sol de Nit · Port de la Selva, a l'Alt Empordà. Vine a compartir una pizza romana, fina i cruixent.</p></div><div class="story-art"><span>Port de<br>la Selva</span></div></section>
+</main>
+<footer><div class="foot"><div><strong>Sol de Nit</strong><br><small>Pizza romana · fina i cruixent</small></div><small>Port de la Selva<br>Una bona pizza. Una gran nit.</small></div><div class="legal"><span>© FOODAY PROJECT, S.L.</span><a href="#" data-legal="legal">Avís legal</a><a href="#" data-legal="privacy">Privacitat</a><a href="#" data-legal="cookies">Cookies</a></div></footer>
+<div class="cookie" id="cookie" role="region" aria-label="Informació sobre cookies"><span>Aquesta web no activa cookies d'analítica ni publicitàries. Només pot utilitzar mecanismes tècnics necessaris per funcionar.</span><button id="cookieOk" type="button">Entès</button></div>
+<dialog id="legal"><h2>Avís legal</h2><p><b>Responsable:</b> FOODAY PROJECT, S.L. · NIF B55259840</p><p><b>Domicili:</b> C/ Selva de Mar, 13, 17489 El Port de la Selva (Girona), Espanya.</p><p><b>Contacte:</b> dlopez@fooday.es</p><p>La informació registral mercantil no consta en aquesta publicació. Els continguts d'aquest web són informatius.</p><button class="dialog-close" type="button">Tancar</button></dialog>
+<dialog id="privacy"><h2>Política de privacitat</h2><p>Aquest web no disposa de formularis, comptes d'usuari, newsletter ni eines d'analítica o publicitat. No sol·licita dades personals directament.</p><p>El proveïdor d'allotjament (Vercel) pot tractar dades tècniques com l'adreça IP, la data de la sol·licitud i informació del navegador per prestar i protegir el servei.</p><p>Per exercir els drets de protecció de dades o fer consultes: dlopez@fooday.es. També podeu reclamar davant l'Agència Espanyola de Protecció de Dades.</p><button class="dialog-close" type="button">Tancar</button></dialog>
+<dialog id="cookies"><h2>Política de cookies</h2><p>Aquest web no utilitza cookies d'analítica, publicitat, seguiment ni píxels de tercers. El proveïdor d'allotjament pot emprar mecanismes tècnics estrictament necessaris per servir i protegir la pàgina.</p><p>Aquest avís és informatiu; no s'activen tecnologies publicitàries ni es demana consentiment per a aquestes.</p><button class="dialog-close" type="button">Tancar</button></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pizza-master" viewBox="0 0 700 700">
+<circle cx="350" cy="350" r="258" fill="#60452e" opacity=".12"/>
+<circle cx="350" cy="340" r="238" fill="url(#crust)" stroke="#a96835" stroke-width="16"/>
+<circle cx="350" cy="340" r="220" fill="none" stroke="#f6d79a" stroke-width="9" stroke-dasharray="3 10" opacity=".8"/>
+<path d="M350 121C472 121 569 218 570 340S472 559 350 559 130 462 130 340 228 121 350 121Z" fill="url(#cheese)" stroke="#e6bd70" stroke-width="4"/>
+<g fill="#c94d32" stroke="#a93425" stroke-width="5"><circle cx="253" cy="233" r="34"/><circle cx="421" cy="220" r="30"/><circle cx="478" cy="376" r="34"/><circle cx="285" cy="438" r="27"/></g>
+<g fill="#ef9971" opacity=".7"><circle cx="245" cy="224" r="10"/><circle cx="414" cy="211" r="9"/><circle cx="469" cy="367" r="10"/></g>
+<g fill="#343a24"><ellipse cx="350" cy="280" rx="26" ry="17" transform="rotate(-20 350 280)"/><ellipse cx="210" cy="360" rx="23" ry="16" transform="rotate(18 210 360)"/><ellipse cx="382" cy="455" rx="25" ry="16" transform="rotate(-13 382 455)"/><ellipse cx="453" cy="292" rx="19" ry="13"/></g>
+<g fill="#e6c47b"><ellipse cx="350" cy="280" rx="8" ry="5"/><ellipse cx="210" cy="360" rx="7" ry="5"/><ellipse cx="382" cy="455" rx="8" ry="5"/></g>
+<g fill="#727b49" stroke="#46502d" stroke-width="3"><path d="M350 245q-42-34-65-7 25 36 65 7Z"/><path d="M352 244q10-47 48-40-7 39-48 40Z"/><path d="M290 390q-36-23-53 8 33 23 53-8Z"/><path d="M420 410q18-40 52-28-15 38-52 28Z"/></g>
+<g fill="#fff1c8" opacity=".55"><circle cx="300" cy="305" r="5"/><circle cx="440" cy="330" r="4"/><circle cx="320" cy="480" r="4"/><circle cx="250" cy="400" r="3"/><circle cx="400" cy="250" r="4"/></g>
+</symbol></defs></svg>
+<script>
+(()=> {
+ const slides=[...document.querySelectorAll('.slide')],tabs=[...document.querySelectorAll('[data-go]')],count=document.getElementById('slide-count');
+ let active=0,busy=false,touchX=0;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function select(index){
+  if(busy)return;
+  const next=(index+slides.length)%slides.length;
+  if(next===active)return;
+  busy=true;
+  const old=slides[active],incoming=slides[next],direction=next>active?1:-1;
+  incoming.classList.add('incoming');
+  incoming.style.setProperty('--tone',getComputedStyle(incoming).getPropertyValue('--tone'));
+  incoming.querySelectorAll('[data-layer]').forEach(el=>{
+   const layer=el.dataset.layer;
+   const factor=layer==='word'?.38:layer==='shadow'?.28:layer==='product'?.14:layer==='fruit'?.58:.2;
+   el.style.transition='none';
+   el.style.translate=(direction*factor*100)+'% 0';
+  });
+  requestAnimationFrame(()=>{
+   incoming.querySelectorAll('[data-layer]').forEach(el=>{
+    el.style.transition='translate 850ms cubic-bezier(.22,.8,.3,1),opacity 850ms cubic-bezier(.22,.8,.3,1)';
+    el.style.translate='0 0';
+   });
+   old.style.transition=reduced?'none':'clip-path 850ms cubic-bezier(.22,.8,.3,1)';
+   old.style.clipPath=direction>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)';
+   if(reduced){finish()}else window.setTimeout(finish,880);
+  });
+  function finish(){
+   old.classList.remove('active');old.setAttribute('aria-hidden','true');old.style.clipPath='';
+   incoming.classList.remove('incoming');incoming.classList.add('active');incoming.setAttribute('aria-hidden','false');
+   incoming.querySelectorAll('[data-layer]').forEach(el=>{el.style.transition='';el.style.translate=''});
+   active=next;
+   slides.forEach((s,i)=>s.style.zIndex=i===active?2:0);
+   tabs.forEach((t,i)=>t.setAttribute('aria-current',String(i===active)));
+   count.innerHTML=String(active+1).padStart(2,'0')+' <span>de 04 · Sol de Nit</span>';
+   busy=false;
+  }
+ }
+ tabs.forEach(t=>t.addEventListener('click',()=>select(Number(t.dataset.go))));
+ document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>select(active+Number(b.dataset.dir))));
+ const stage=document.querySelector('.stage');
+ stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+ stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>55)select(active+(d<0?1:-1))},{passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')select(active+1);if(e.key==='ArrowLeft')select(active-1)});
+ const notice=document.getElementById('cookie');
+ try{if(localStorage.getItem('sdn-cookie-info')==='1')notice.hidden=true}catch(e){}
+ document.getElementById('cookieOk').addEventListener('click',()=>{notice.hidden=true;try{localStorage.setItem('sdn-cookie-info','1')}catch(e){}});
+ document.querySelectorAll('[data-legal]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.legal).showModal()}));
+ document.querySelectorAll('.dialog-close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+})();
+</script>
+</body></html>
