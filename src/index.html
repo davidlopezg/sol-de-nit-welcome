@@ -233,7 +233,7 @@ dialog::backdrop{background:#17171399}dialog h2{font:36px var(--serif)}
     el.style.translate='0 0';
    });
    old.style.transition=reduced?'none':'clip-path 850ms cubic-bezier(.22,.8,.3,1)';
-   old.style.clipPath=direction>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
+   old.style.clipPath=direction>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)';
    if(reduced){finish()}else window.setTimeout(finish,880);
   });
   function finish(){
