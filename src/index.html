@@ -100,6 +100,7 @@ h1 .tint{color:var(--tomato)}
 .pizza-halftone{opacity:.55}
 .pizza-char{fill:var(--ink);opacity:.2}
 .pizza-tomato{fill:var(--tomato);stroke:var(--ink);stroke-width:1.6}
+.pizza-seed{fill:none;stroke:var(--ink);stroke-width:1;opacity:.3}
 .pizza-core{fill:#ef8765;opacity:.85}
 .pizza-calyx{fill:var(--ink);opacity:.42}
 .pizza-olive{fill:var(--ink);opacity:.82}
@@ -312,12 +313,17 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
 
               <!-- tomàquet -->
               <g>
-                <path class="pizza-tomato" d="M300 190c24-17 57-1 62 26s-19 46-45 37-27-32-38-46 8-11 21-17z"/>
-                <path class="pizza-tomato" d="M492 214c28-10 53 14 48 41s-35 37-56 18-17-49 8-59z"/>
-                <path class="pizza-tomato" d="M534 366c28-13 53 10 49 38s-33 38-55 20-19-47 6-58z"/>
-                <path class="pizza-tomato" d="M356 486c25-12 49 9 45 35s-30 35-50 19-18-44 5-54z"/>
-                <path class="pizza-tomato" d="M228 296c26-12 50 9 46 35s-29 35-49 20-18-44 3-55z"/>
-                <path class="pizza-tomato" d="M556 462c25-11 48 10 44 35s-29 34-48 19-17-43 4-54z"/>
+                <circle class="pizza-tomato" cx="324" cy="205" r="32"/>
+                <circle class="pizza-tomato" cx="512" cy="232" r="30"/>
+                <circle class="pizza-tomato" cx="552" cy="383" r="32"/>
+                <circle class="pizza-tomato" cx="377" cy="502" r="30"/>
+                <circle class="pizza-tomato" cx="248" cy="315" r="31"/>
+                <circle class="pizza-tomato" cx="577" cy="477" r="29"/>
+                <g class="pizza-seed" aria-hidden="true">
+                  <circle cx="324" cy="205" r="24"/><circle cx="512" cy="232" r="22"/>
+                  <circle cx="552" cy="383" r="24"/><circle cx="377" cy="502" r="22"/>
+                  <circle cx="248" cy="315" r="23"/><circle cx="577" cy="477" r="21"/>
+                </g>
                 <g class="pizza-calyx">
                   <use href="#calyx" transform="translate(324 205)"/>
                   <use href="#calyx" transform="translate(512 232)"/>
@@ -371,9 +377,9 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
 
             <!-- cridancies -->
             <g class="leader" aria-hidden="true">
-              <path d="M145 244 247 215M695 248 536 256M725 545 554 468"/>
-              <circle class="leader-dot" cx="247" cy="215" r="2.6"/>
-              <circle class="leader-dot" cx="536" cy="256" r="2.6"/>
+              <path d="M145 248 236 232M695 248 528 226M725 545 554 468"/>
+              <circle class="leader-dot" cx="236" cy="232" r="2.6"/>
+              <circle class="leader-dot" cx="528" cy="226" r="2.6"/>
               <circle class="leader-dot" cx="554" cy="468" r="2.6"/>
             </g>
           </svg>
