@@ -38,6 +38,11 @@ html,body{background:#fbf8f1;color:#171713}
   --olive:#5f6640;
   --rule:rgba(23,23,19,.14);
   --rule-strong:rgba(23,23,19,.28);
+  --blue:#00345f;             /* tinta secundaria: precios y contacto */
+  --surface-low:#f5f1e8;      /* superficie de la carta */
+  --surface:#efead0;          /* superficie intermedia */
+  --outline:#55534b;
+  --outline-variant:#d5cfc2;
   --serif:'Bodoni Moda',Georgia,'Times New Roman',serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
   --sheet:1180px;
@@ -160,15 +165,64 @@ h1 .tint{color:var(--tomato)}
 .dark .mono{color:#a9a49a}
 .dark a{color:var(--paper)}
 
-/* ---------- 8. Contacto ---------- */
+/* ---------- 8. Carta, horarios, terraza y reservas ---------- */
+.open-now{color:var(--tomato-deep)}
+.dot{display:inline-block;width:6px;height:6px;background:var(--tomato);border-radius:50%;margin-right:9px;vertical-align:middle}
+.lang{display:flex;gap:14px;align-items:center;padding-left:22px;border-left:1px solid var(--rule)}
+.lang button{background:none;border:0;padding:6px 0 4px;cursor:pointer;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.lang button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--tomato)}
+.lang button:hover{color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--outline-variant);padding:7px 12px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:30px;font-variant-numeric:tabular-nums}
+.badge::before{content:"";width:6px;height:6px;background:var(--tomato);border-radius:50%}
+.tab-strip{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:0;margin-bottom:34px}
+.tab-strip button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px 10px;cursor:pointer;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:-1px;transition:color .25s,border-color .25s}
+.tab-strip button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--tomato)}
+.tab-strip button:hover{color:var(--ink)}
+.tab-panel[hidden]{display:none}
+.menu-list{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.menu-item{break-inside:avoid;padding:0 0 20px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.menu-row{display:flex;align-items:baseline;gap:12px}
+.menu-name{font-size:clamp(18px,1.7vw,21px);line-height:1.2;color:var(--ink)}
+.menu-leader{flex:1 1 auto;border-bottom:1px dotted var(--outline-variant);transform:translateY(-5px)}
+.menu-price{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.02em;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu-desc{margin-top:8px;font-size:16px;line-height:1.5;color:var(--muted);max-width:46ch}
+.menu-note{margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.carta{background:var(--surface-low)}
+.hours{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:17px;color:var(--ink)}
+.hours span:last-child{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;color:var(--blue)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.note-card{border:1px solid var(--outline-variant);background:var(--surface-low);padding:20px}
+.note-card h3{font-size:19px;line-height:1.25;margin-bottom:8px}
+.note-card p{font-size:16px;line-height:1.5;color:var(--muted)}
+.note-card .mono{display:block;margin-bottom:12px;color:var(--blue)}
+.booking-panel{background:var(--surface-low);border:1px solid var(--outline-variant);padding:clamp(22px,3vw,38px)}
+.booking-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.tel{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:3px}
+.tel:hover{border-bottom-color:var(--tomato);color:var(--tomato-deep)}
+.book-note{margin-top:18px;font-size:16px;line-height:1.5;color:var(--muted);max-width:52ch}
+
+/* ---------- 8b. Contacto ---------- */
 .contact-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
 .contact-lead{grid-column:1/7}
 .addr{font-style:normal;font-size:clamp(21px,2.2vw,27px);line-height:1.38;color:var(--ink);margin-top:20px}
 .addr em{font-style:italic}
-.contact-links{grid-column:8/13;margin-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.contact-links{grid-column:8/13;margin-top:26px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.contact-block{width:100%;max-width:340px}
 .text-link{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-strong);padding:8px 0 6px;transition:border-color .25s,color .25s}
 .text-link:hover{border-color:var(--tomato);color:var(--tomato-deep)}
 .smallprint{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:15px}
+
+/* ---------- 8c. Barra d'accions (mòbil) ---------- */
+.mobile-bar{display:none}
+@media(max-width:760px){
+  .mobile-bar{position:fixed;z-index:39;left:0;right:0;bottom:0;display:flex;justify-content:space-around;gap:10px;background:var(--paper);border-top:1px solid var(--rule-strong);padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+  .mobile-bar a{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:10px 6px;border-bottom:1px solid transparent}
+  .mobile-bar a[aria-current="true"]{color:var(--tomato-deep);border-bottom-color:var(--tomato)}
+  .nav{display:none}
+  .lang{padding-left:0;border-left:0;gap:12px;margin-left:auto}
+  body{padding-bottom:54px}
+}
 
 /* ---------- 9. Colofón ---------- */
 .colophon{background:var(--ink);color:#e6e1d6;padding:clamp(44px,6vw,72px) 0 26px;margin-top:0}
@@ -207,6 +261,8 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
 
 /* ---------- 14. Adaptación a pantallas ---------- */
 @media(max-width:1000px){
+  .menu-list{columns:1}
+  .contact-block{max-width:none}
   .hero-copy{grid-column:1/13}
   .plate{grid-column:1/13;margin-top:34px;width:min(100%,640px)}
   .sec-lead,.contact-lead{grid-column:1/13}
@@ -229,7 +285,7 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
   .hero-foot{gap:8px}
   .hero-foot .mono{font-size:10px}
   .sec{padding:52px 0}
-  .cookie{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 18px}
+  .cookie{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 18px;bottom:54px}
   .spec li{grid-template-columns:1fr;gap:4px}
   .spec dd{font-size:17px}
 }
@@ -254,8 +310,14 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
     <a class="brand" href="#inici"><span class="mark" aria-hidden="true">S</span><span class="wordmark">Sol de Nit</span></a>
     <p class="mono kicker">Port de la Selva · Pizza romana</p>
     <nav class="nav" aria-label="Navegació principal">
-      <a href="#massa">la pizza</a><a href="#tallat">el tallat</a><a href="#nit">la nit</a><a href="#sede">on som</a>
+      <a href="#massa" data-i18n="nav.pizza">la pizza</a><a href="#carta" data-i18n="nav.carta">la carta</a><a href="#nit" data-i18n="nav.nit">la nit</a><a href="#sede" data-i18n="nav.where">on som</a>
     </nav>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button type="button" data-lang="ca" aria-pressed="true">CAT</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
@@ -263,13 +325,13 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
   <section class="hero" id="inici">
     <div class="sheet hero-grid">
       <div class="hero-copy">
-        <p class="mono folio">Full 01 / 04</p>
-        <h1>Una bona pizza.<br><span class="tint">Una gran nit.</span></h1>
-        <p class="lede">Massa lleugera, vores daurades i aquell plaer senzill de posar al mig de la taula.</p>
-        <p class="mono hero-note">Feta per compartir · sense presses</p>
+        <p class="mono folio" data-i18n="folio.hero">Full 01 / 07</p>
+        <h1 data-i18n-html="hero.h1">Una bona pizza.<br><span class="tint">Una gran nit.</span></h1>
+        <p class="lede" data-i18n="hero.lede">Massa lleugera, vores daurades i aquell plaer senzill de posar al mig de la taula.</p>
+        <p class="mono hero-note" data-i18n="hero.note">Feta per compartir · sense presses</p>
         <div class="cta-row">
-          <a class="cta" href="#nit">Vine a la nit <span aria-hidden="true">→</span></a>
-          <a class="cta-note" href="#sede">On ens trobes</a>
+          <a class="cta" href="#nit"><span data-i18n="hero.cta1">Vine a la nit</span> <span aria-hidden="true">→</span></a>
+          <a class="cta-note" href="#sede" data-i18n="hero.cta2">On ens trobes</a>
         </div>
       </div>
 
@@ -383,49 +445,102 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
               <circle class="leader-dot" cx="554" cy="468" r="2.6"/>
             </g>
           </svg>
-          <span class="callout massa">massa</span>
-          <span class="callout tomquet">tomàquet</span>
-          <span class="callout tallat">tallat</span>
+          <span class="callout massa" data-i18n="plate.massa">massa</span>
+          <span class="callout tomquet" data-i18n="plate.tomquet">tomàquet</span>
+          <span class="callout tallat" data-i18n="plate.tallat">tallat</span>
         </div>
         <figcaption class="plate-caption">
-          <span class="mono fig">Fig. 1 — Pizza romana, vista superior</span>
+          <span class="mono fig" data-i18n="plate.fig">Fig. 1 — Pizza romana, vista superior</span>
           <div class="cut-switch" role="group" aria-label="Tipus de tallat">
-            <button type="button" data-cut="roma" aria-pressed="true">tallat romà</button>
+            <button type="button" data-cut="roma" aria-pressed="true" data-i18n="plate.roma">tallat romà</button>
             <span class="cut-sep" aria-hidden="true">/</span>
-            <button type="button" data-cut="classic" aria-pressed="false">tallat clàssic</button>
+            <button type="button" data-cut="classic" aria-pressed="false" data-i18n="plate.classic">tallat clàssic</button>
           </div>
           <p class="cut-note" id="cutNote">El tallat romà: vuit talls en quadrants, com a Roma.</p>
           <ul class="callouts-list mono">
-            <li>massa</li><li>tomàquet</li><li>tallat</li>
+            <li data-i18n="plate.massa">massa</li><li data-i18n="plate.tomquet">tomàquet</li><li data-i18n="plate.tallat">tallat</li>
           </ul>
         </figcaption>
       </figure>
     </div>
 
     <div class="sheet hero-foot">
+      <span class="mono open-now"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">Obert aquesta nit · 20:00 – 23:30</span></span>
       <span class="mono">C/ Selva de Mar, 13 · 17489 El Port de la Selva (Girona)</span>
       <span class="mono">dlopez@fooday.es</span>
-      <span class="mono">Full 01 / 04</span>
+      <span class="mono" data-i18n="folio.hero">Full 01 / 07</span>
     </div>
   </section>
 
   <section class="sec reveal" id="massa">
     <div class="sheet sec-grid">
       <div class="sec-lead">
-        <p class="mono folio">Full 02 / 04 — La massa</p>
-        <h2 class="sec-title">Fina de base.<br><em>Gran de gust.</em></h2>
+        <p class="mono folio" data-i18n="folio.massa">Full 02 / 07 — La massa</p>
+        <h2 class="sec-title" data-i18n-html="massa.h2">Fina de base.<br><em>Gran de gust.</em></h2>
         <div class="sec-body">
-          <p>La pizza romana té una manera especial de reunir-nos: una base fina, cruixent i lleugera, pensada per tallar, tastar i compartir.</p>
-          <p>Sense presses: la massa ha de ser lleugera i la vora daurada, i res més. El que importa és que arribi a la taula quan encara està calenta.</p>
+          <p data-i18n="massa.p1">La pizza romana té una manera especial de reunir-nos: una base fina, cruixent i lleugera, pensada per tallar, tastar i compartir.</p>
+          <p data-i18n="massa.p2">Sense presses: la massa ha de ser lleugera i la vora daurada, i res més. El que importa és que arribi a la taula quan encara està calenta.</p>
         </div>
       </div>
       <div class="sec-aside">
         <dl class="spec">
-          <div><dt>Format</dt><dd>Pizza romana</dd></div>
-          <div><dt>Base</dt><dd>Fina i lleugera</dd></div>
-          <div><dt>Vora</dt><dd>Daurada i cruixent</dd></div>
-          <div><dt>Servit</dt><dd>Fet per compartir</dd></div>
+          <div><dt data-i18n="massa.s1t">Format</dt><dd data-i18n="massa.s1v">Pizza romana</dd></div>
+          <div><dt data-i18n="massa.s2t">Base</dt><dd data-i18n="massa.s2v">Fina i lleugera</dd></div>
+          <div><dt data-i18n="massa.s3t">Vora</dt><dd data-i18n="massa.s3v">Daurada i cruixent</dd></div>
+          <div><dt data-i18n="massa.s4t">Servit</dt><dd data-i18n="massa.s4v">Fet per compartir</dd></div>
         </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec carta reveal" id="carta">
+    <div class="sheet">
+      <div class="sec-grid">
+        <div class="sec-lead">
+          <p class="mono folio" data-i18n="folio.carta">Full 03 / 07 — La carta</p>
+          <h2 class="sec-title" data-i18n="carta.title">La nostra carta.</h2>
+          <div class="sec-body">
+            <p data-i18n="carta.sub">Massa fina i cruixent elaborada cada dia, tomàquet San Marzano, mozzarella fior di latte i sabors de l'Empordà.</p>
+          </div>
+        </div>
+        <div class="sec-aside">
+          <p class="margin-note" style="margin-top:0" data-i18n="carta.note">Preus amb IVA inclòs. Sense gluten, a petició.</p>
+        </div>
+      </div>
+
+      <div class="tab-strip" role="tablist" aria-label="Categories de la carta">
+        <button type="button" role="tab" id="tab-classiques" aria-controls="panel-classiques" aria-selected="true" data-i18n="carta.tab1">Clàssiques</button>
+        <button type="button" role="tab" id="tab-especials" aria-controls="panel-especials" aria-selected="false" tabindex="-1" data-i18n="carta.tab2">Especials de la casa</button>
+        <button type="button" role="tab" id="tab-postres" aria-controls="panel-postres" aria-selected="false" tabindex="-1" data-i18n="carta.tab3">Postres i vins</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-classiques" aria-labelledby="tab-classiques">
+        <ul class="menu-list">
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Margherita</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">11,50 €</span></div><p class="menu-desc" data-i18n="m.margherita">Tomàquet San Marzano, mozzarella fior di latte, alfàbrega fresca i oli d'oliva verge extra de l'Empordà.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Prosciutto e Funghi</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">13,00 €</span></div><p class="menu-desc" data-i18n="m.prosciutto">Tomàquet, mozzarella, pernil italià de qualitat, xampinyons frescos laminats i oregan.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Diavola</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">13,50 €</span></div><p class="menu-desc" data-i18n="m.diavola">Tomàquet San Marzano, mozzarella, salami picant calabrés, guindilla i un toc d'oli picant.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Quattro Formaggi</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">14,00 €</span></div><p class="menu-desc" data-i18n="m.quattro">Base blanca amb mozzarella, gorgonzola dolç, provolone, parmesà curat i pebre negre acabat de moldre.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Vegetariana de l'Empordà</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">13,50 €</span></div><p class="menu-desc" data-i18n="m.vegetariana">Tomàquet, mozzarella, carbassó, al berengada rostida, pebrot vermell, ceba morada i olives negres.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Capricciosa</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">14,00 €</span></div><p class="menu-desc" data-i18n="m.capricciosa">Tomàquet, mozzarella, pernil, cors d'alcàfoc, xampinyons i olives negres d'Aragó.</p></li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-especials" aria-labelledby="tab-especials" hidden>
+        <ul class="menu-list">
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Sol de Nit</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">14,50 €</span></div><p class="menu-desc" data-i18n="m.sol">Tomàquet San Marzano, mozzarella, anxoves de l'Escala, capers, tomàquets cherry i oregan fresc.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Tramuntana</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">15,00 €</span></div><p class="menu-desc" data-i18n="m.tramuntana">Mozzarella, format de cabra de l'Empordà, sobrassada artesana, mel de romaní i nous torrats.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Cap de Creus</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">15,50 €</span></div><p class="menu-desc" data-i18n="m.cap">Tomàquet, mozzarella, ventresca de tonyina, ceba caramel·litzada, olives negres i julivert.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Burrata &amp; Tartufo</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">16,00 €</span></div><p class="menu-desc" data-i18n="m.burrata">Crema suau de trufa negra, mozzarella, burrata fresca sencera afegida en sortir del forn i rúcula.</p></li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-postres" aria-labelledby="tab-postres" hidden>
+        <ul class="menu-list">
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Tiramisú de la casa</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">6,50 €</span></div><p class="menu-desc" data-i18n="m.tiramisu">Recepta tradicional amb mascarpone italià, cafè espresso fet al moment i cacau bitter.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Panna Cotta</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">6,00 €</span></div><p class="menu-desc" data-i18n="m.panna">Nata bullida amb vainilla natural de Madagascar i coulis de fruita vermella de temporada.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Vino D.O. Empordà</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">4,50 € / 18,00 €</span></div><p class="menu-desc" data-i18n="m.vino">Selecció de tindos, blancs i rosats de cellers locals de la comarca. Copa o ampolla.</p></li>
+          <li class="menu-item"><div class="menu-row"><span class="menu-name">Birra &amp; Spritz</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price">4,20 € / 7,50 €</span></div><p class="menu-desc" data-i18n="m.birra">Cervesa artesanal de la Costa Brava, Moretti ben freda i Aperol Spritz per començar la nit.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -433,41 +548,118 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
   <section class="sec dark reveal" id="nit">
     <div class="sheet sec-grid">
       <div class="sec-lead">
-        <p class="mono folio">Full 03 / 04 — La nit</p>
-        <h2 class="sec-title">Bon menjar.<br>Bona companyia.</h2>
+        <p class="mono folio" data-i18n="folio.nit">Full 04 / 07 — La nit</p>
+        <h2 class="sec-title" data-i18n-html="nit.h2">Bon menjar.<br>Bona companyia.</h2>
         <div class="sec-body">
-          <p>Al Sol de Nit ens agrada que les coses siguin senzilles: una bona pizza, una taula compartida i temps per gaudir de la nit.</p>
+          <p data-i18n="nit.p">Al Sol de Nit ens agrada que les coses siguin senzilles: una bona pizza, una taula compartida i temps per gaudir de la nit.</p>
         </div>
       </div>
       <div class="sec-aside">
-        <p class="pull">La pizza és millor quan la taula és plena.</p>
-        <p class="margin-note">Port de la Selva, a l'Alt Empordà. Una pizza romana, fita per compartir, i res que hurta la nit.</p>
-        <p class="mono pull-source">Sense presses</p>
+        <p class="pull" data-i18n="nit.pull">La pizza és millor quan la taula és plena.</p>
+        <p class="margin-note" data-i18n="nit.note">Port de la Selva, a l'Alt Empordà. Una pizza romana, fita per compartir, i res que hurta la nit.</p>
+        <p class="mono pull-source" data-i18n="nit.source">Sense presses</p>
       </div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="terraza">
+    <div class="sheet sec-grid">
+      <div class="sec-lead">
+        <p class="mono folio" data-i18n="folio.terraza">Full 05 / 07 — La terrassa</p>
+        <h2 class="sec-title" data-i18n="terraza.h2">Una terrassa tranquil·la a dos minuts del mar.</h2>
+        <div class="sec-body">
+          <p data-i18n="terraza.p">Amagats entre els carrers de pedra de Port de la Selva, lluny del soroll del passeig, encenem el forn cada tarda per rebre't a la nostra terrassa o al menjador interior.</p>
+        </div>
+      </div>
+      <div class="sec-aside">
+        <ul class="notes">
+          <li class="note-card"><span class="mono" data-i18n="terraza.c1tag">Terrassa</span><h3 data-i18n="terraza.c1t">A l'aire lliure</h3><p data-i18n="terraza.c1d">Ambient familiar, ideal per a les cenes d'estiu.</p></li>
+          <li class="note-card"><span class="mono" data-i18n="terraza.c2tag">Per emportar</span><h3 data-i18n="terraza.c2t">En 20 minuts</h3><p data-i18n="terraza.c2d">Encarga per telèfon i recull sense esperes.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec carta reveal" id="reservas">
+    <div class="sheet">
+      <div class="sec-grid">
+        <div class="sec-lead">
+          <p class="mono folio" data-i18n="folio.reservas">Full 06 / 07 — Reserves</p>
+          <h2 class="sec-title" data-i18n="reservas.h2">Reserva taula o demana per emportar.</h2>
+          <div class="sec-body">
+            <p data-i18n="reservas.p">A l'estiu et recomanem reservar amb antelació per garantir lloc a la terrassa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-strip" role="tablist" aria-label="Mode de servei">
+        <button type="button" role="tab" id="tab-mesa" aria-controls="panel-mesa" aria-selected="true" data-i18n="reservas.tab1">Reservar taula</button>
+        <button type="button" role="tab" id="tab-llevar" aria-controls="panel-llevar" aria-selected="false" tabindex="-1" data-i18n="reservas.tab2">Demanar per emportar</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-mesa" aria-labelledby="tab-mesa">
+        <div class="booking-panel">
+          <h3 class="sec-title" style="font-size:clamp(24px,2.6vw,32px);margin-top:0" data-i18n="reservas.mesaT">Truca'ns i et confirmem la taula.</h3>
+          <div class="booking-actions">
+            <a class="tel" href="tel:972126404">972 126 404</a>
+            <a class="text-link" data-mail="mesa" href="mailto:dlopez@fooday.es" data-i18n="reservas.mail">Escriu-nos</a>
+          </div>
+          <p class="book-note" data-i18n="reservas.mesaN">De dilluns a dissabte a la nit. Confirem la taula per telèfon en pocs minuts.</p>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-llevar" aria-labelledby="tab-llevar" hidden>
+        <div class="booking-panel">
+          <h3 class="sec-title" style="font-size:clamp(24px,2.6vw,32px);margin-top:0" data-i18n="reservas.llevarT">Recollida en uns 20 minuts.</h3>
+          <div class="booking-actions">
+            <a class="tel" href="tel:972126404">972 126 404</a>
+            <a class="text-link" data-mail="llevar" href="mailto:dlopez@fooday.es" data-i18n="reservas.mail">Encarna el teu comandament</a>
+          </div>
+          <p class="book-note" data-i18n="reservas.llevarN">Escriu-nos què vols i a quina hora el reculls. Encendem el forn quan arriba l'ordre.</p>
+        </div>
+      </div>
+
+      <p class="menu-note" data-i18n="reservas.aviso">Les peticions s'envien per correu electrònic o telèfon. Aquest web no desa cap dada personal.</p>
     </div>
   </section>
 
   <section class="sec reveal" id="sede">
     <div class="sheet contact-grid">
       <div class="contact-lead">
-        <p class="mono folio">Full 04 / 04 — On som</p>
+        <p class="mono folio" data-i18n="folio.sede">Full 07 / 07 — On som</p>
         <h2 class="sec-title">Port de<br>la Selva.</h2>
         <address class="addr">C/ Selva de Mar, 13<br>17489 El Port de la Selva<br><em>(Girona)</em></address>
+        <div class="contact-block" style="margin-top:26px">
+          <p class="mono" style="margin-bottom:10px" data-i18n="sede.hoursT">Horaris</p>
+          <ul class="hours">
+            <li><span data-i18n="sede.h1">Dilluns – Dijous</span><span>20:00 – 23:00</span></li>
+            <li><span data-i18n="sede.h2">Divendres – Dissabte</span><span>20:00 – 23:30</span></li>
+          </ul>
+        </div>
       </div>
       <div class="contact-links">
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=C+Selva+de+Mar+13+Port+de+la+Selva" target="_blank" rel="noopener">Obre al mapa ↗</a>
-        <a class="text-link" href="mailto:dlopez@fooday.es">Escriu-nos · dlopez@fooday.es</a>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=C+Selva+de+Mar+13+Port+de+la+Selva" target="_blank" rel="noopener" data-i18n="sede.map">Obre al mapa ↗</a>
+        <a class="tel" href="tel:972126404">972 126 404</a>
+        <a class="tel" href="tel:686053339">686 053 339</a>
+        <a class="text-link" href="mailto:dlopez@fooday.es" data-i18n="sede.mail">Escriu-nos · dlopez@fooday.es</a>
+        <a class="text-link" href="https://www.instagram.com/soldenitsm" target="_blank" rel="noopener" data-i18n="sede.ig">@soldenitsm</a>
         <p class="smallprint">Responsable: FOODAY PROJECT, S.L. · NIF B55259840. Els continguts d'aquest web són informatius.</p>
       </div>
     </div>
   </section>
 </main>
 
+<nav class="mobile-bar" aria-label="Accions ràpides">
+  <a href="#carta" data-i18n="bar.carta">La carta</a>
+  <a href="#reservas" data-i18n="bar.reservar">Reservar</a>
+  <a href="tel:972126404" data-i18n="bar.trucar">Trucar</a>
+</nav>
+
 <footer class="colophon">
   <div class="sheet">
     <div class="col-1">
       <p style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="mark" aria-hidden="true">S</span><span class="wordmark">Sol de Nit</span></p>
-      <p>Pizza romana · fina i cruixent.<br>Feta per compartir, sense presses.</p>
+      <p><span data-i18n="foot.tag1">Pizza romana · fina i cruixent.</span><br><span data-i18n="foot.tag2">Feta per compartir, sense presses.</span></p>
     </div>
     <div class="col-2">
       <h2>Port de la Selva</h2>
@@ -475,7 +667,7 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
     </div>
     <div class="col-3">
       <h2>Legal</h2>
-      <p>Informació legal del servei i tractament de dades.</p>
+      <p data-i18n="foot.legal">Informació legal del servei i tractament de dades.</p>
       <div class="legal-links">
         <a href="#" data-legal="legal">Avís legal</a>
         <a href="#" data-legal="privacy">Privacitat</a>
@@ -502,15 +694,143 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
 
 <script>
 (function(){
-  var html=document.documentElement;
+  /* ---------- diccionari CA / ES / FR / EN ---------- */
+  var I18N={
+  ca:{'nav.pizza':'la pizza','nav.carta':'la carta','nav.nit':'la nit','nav.where':'on som',
+   'folio.hero':'Full 01 / 07','folio.massa':'Full 02 / 07 — La massa','folio.carta':'Full 03 / 07 — La carta','folio.nit':'Full 04 / 07 — La nit','folio.terraza':'Full 05 / 07 — La terrassa','folio.reservas':'Full 06 / 07 — Reserves','folio.sede':'Full 07 / 07 — On som',
+   'hero.badge':'Obert aquesta nit · 20:00 – 23:30','hero.h1':'Una bona pizza.<br><span class="tint">Una gran nit.</span>','hero.lede':'Massa lleugera, vores daurades i aquell plaer senzill de posar al mig de la taula.','hero.note':'Feta per compartir · sense presses','hero.cta1':'Vine a la nit','hero.cta2':'On ens trobes',
+   'plate.fig':'Fig. 1 — Pizza romana, vista superior','plate.roma':'tallat romà','plate.classic':'tallat clàssic','plate.massa':'massa','plate.tomquet':'tomàquet','plate.tallat':'tallat',
+   'massa.h2':'Fina de base.<br><em>Gran de gust.</em>','massa.p1':'La pizza romana té una manera especial de reunir-nos: una base fina, cruixent i lleugera, pensada per tallar, tastar i compartir.','massa.p2':'Sense presses: la massa ha de ser lleugera i la vora daurada, i res més. El que importa és que arribi a la taula quan encara està calenta.',
+   'massa.s1t':'Format','massa.s1v':'Pizza romana','massa.s2t':'Base','massa.s2v':'Fina i lleugera','massa.s3t':'Vora','massa.s3v':'Daurada i cruixent','massa.s4t':'Servit','massa.s4v':'Fet per compartir',
+   'carta.title':'La nostra carta.','carta.sub':"Massa fina i cruixent elaborada cada dia, tomàquet San Marzano, mozzarella fior di latte i sabors de l'Empordà.",'carta.note':'Preus amb IVA inclòs. Sense gluten, a petició.','carta.tab1':'Clàssiques','carta.tab2':'Especials de la casa','carta.tab3':'Postres i vins',
+   'm.margherita':"Tomàquet San Marzano, mozzarella fior di latte, alfàbrega fresca i oli d'oliva verge extra de l'Empordà.",'m.prosciutto':'Tomàquet, mozzarella, pernil italià de qualitat, xampinyons frescos laminats i oregan.','m.diavola':'Tomàquet San Marzano, mozzarella, salami picant calabrés, guindilla i un toc d’oli picant.','m.quattro':'Base blanca amb mozzarella, gorgonzola dolç, provolone, parmesà curat i pebre negre acabat de moldre.','m.vegetariana':'Tomàquet, mozzarella, carbassó, al berengada rostida, pebrot vermell, ceba morada i olives negres.','m.capricciosa':"Tomàquet, mozzarella, pernil, cors d'alcàfoc, xampinyons i olives negres d'Aragó.",
+   'm.sol':"Tomàquet San Marzano, mozzarella, anxoves de l'Escala, capers, tomàquets cherry i oregan fresc.",'m.tramuntana':"Mozzarella, format de cabra de l'Empordà, sobrassada artesana, mel de romaní i nous torrats.",'m.cap':'Tomàquet, mozzarella, ventresca de tonyina, ceba caramel·litzada, olives negres i julivert.','m.burrata':'Crema suau de trufa negra, mozzarella, burrata fresca sencera afegida en sortir del forn i rúcula.',
+   'm.tiramisu':'Recepta tradicional amb mascarpone italià, cafè espresso fet al moment i cacau bitter.','m.panna':'Nata bullida amb vainilla natural de Madagascar i coulis de fruita vermella de temporada.','m.vino':'Selecció de tindos, blancs i rosats de cellers locals de la comarca. Copa o ampolla.','m.birra':'Cervesa artesanal de la Costa Brava, Moretti ben freda i Aperol Spritz per començar la nit.',
+   'nit.h2':'Bon menjar.<br>Bona companyia.','nit.p':'Al Sol de Nit ens agrada que les coses siguin senzilles: una bona pizza, una taula compartida i temps per gaudir de la nit.','nit.pull':'La pizza és millor quan la taula és plena.','nit.note':"Port de la Selva, a l'Alt Empordà. Una pizza romana, fita per compartir, i res que hurta la nit.",'nit.source':'Sense presses',
+   'terraza.h2':'Una terrassa tranquil·la a dos minuts del mar.','terraza.p':"Amagats entre els carrers de pedra de Port de la Selva, lluny del soroll del passeig, encenem el forn cada tarda per rebre't a la nostra terrassa o al menjador interior.",'terraza.c1tag':'Terrassa','terraza.c1t':'A l’aire lliure','terraza.c1d':'Ambient familiar, ideal per a les cenes d’estiu.','terraza.c2tag':'Per emportar','terraza.c2t':'En 20 minuts','terraza.c2d':'Encarga per telèfon i recull sense esperes.',
+   'reservas.h2':'Reserva taula o demana per emportar.','reservas.p':"A l'estiu et recomanem reservar amb antelació per garantir lloc a la terrassa.",'reservas.tab1':'Reservar taula','reservas.tab2':'Demanar per emportar','reservas.mesaT':"Truca'ns i et confirmem la taula.",'reservas.llevarT':'Recollida en uns 20 minuts.','reservas.mail':'Escriu-nos','reservas.mesaN':'De dilluns a dissabte a la nit. Confirem la taula per telèfon en pocs minuts.','reservas.llevarN':"Escriu-nos què vols i a quina hora el reculls. Encendem el forn quan arriba l'ordre.",'reservas.aviso':'Les peticions s’envien per correu electrònic o telèfon. Aquest web no desa cap dada personal.',
+   'sede.hoursT':'Horaris','sede.h1':'Dilluns – Dijous','sede.h2':'Divendres – Dissabte','sede.map':'Obre al mapa ↗','sede.mail':'Escriu-nos · dlopez@fooday.es','sede.ig':'@soldenitsm',
+   'bar.carta':'La carta','bar.reservar':'Reservar','bar.trucar':'Trucar',
+   'foot.tag1':'Pizza romana · fina i cruixent.','foot.tag2':'Feta per compartir, sense presses.','foot.legal':'Informació legal del servei i tractament de dades.'},
+  es:{'nav.pizza':'la pizza','nav.carta':'la carta','nav.nit':'la noche','nav.where':'dónde estamos',
+   'folio.hero':'Página 01 / 07','folio.massa':'Página 02 / 07 — La masa','folio.carta':'Página 03 / 07 — La carta','folio.nit':'Página 04 / 07 — La noche','folio.terraza':'Página 05 / 07 — La terraza','folio.reservas':'Página 06 / 07 — Reservas','folio.sede':'Página 07 / 07 — Dónde estamos',
+   'hero.badge':'Abierto esta noche · 20:00 – 23:30','hero.h1':'Una buena pizza.<br><span class="tint">Una gran noche.</span>','hero.lede':'Masa ligera, bordes dorados y ese placer sencillo de poner la pizza en el centro de la mesa.','hero.note':'Para compartir · sin prisas','hero.cta1':'Ven a la noche','hero.cta2':'Dónde estamos',
+   'plate.fig':'Fig. 1 — Pizza romana, vista superior','plate.roma':'corte romano','plate.classic':'corte clásico','plate.massa':'masa','plate.tomquet':'tomate','plate.tallat':'corte',
+   'massa.h2':'Fina de base.<br><em>Grande de gusto.</em>','massa.p1':'La pizza romana tiene una manera especial de reunirnos: una base fina, crujiente y ligera, pensada para cortar, probar y compartir.','massa.p2':'Sin prisas: la masa debe ser ligera y el borde dorado, y nada más. Lo importante es que llegue a la mesa cuando todavía está caliente.',
+   'massa.s1t':'Formato','massa.s1v':'Pizza romana','massa.s2t':'Base','massa.s2v':'Fina y ligera','massa.s3t':'Borde','massa.s3v':'Dorado y crujiente','massa.s4t':'Servido','massa.s4v':'Para compartir',
+   'carta.title':'Nuestra carta.','carta.sub':'Masa fina y crujiente elaborada cada día, tomate San Marzano, mozzarella fior di latte y sabores del Empordà.','carta.note':'Precios con IVA incluido. Sin gluten, bajo petición.','carta.tab1':'Clásicas','carta.tab2':'Especiales de la casa','carta.tab3':'Postres y vinos',
+   'm.margherita':'Tomate San Marzano, mozzarella fior di latte, albahaca fresca y aceite de oliva virgen extra del Empordà.','m.prosciutto':'Tomate, mozzarella, jamón cocido italiano de alta calidad, champiñones frescos laminados y orégano.','m.diavola':'Tomate San Marzano, mozzarella, salami picante calabrés, guindilla y un toque de aceite picante.','m.quattro':'Base blanca con mozzarella, gorgonzola dulce, provolone, parmesano curado y pimienta negra recién molida.','m.vegetariana':'Tomate, mozzarella, calabacín, berenjena asada, pimiento rojo, cebolla morada y aceitunas negras.','m.capricciosa':'Tomate, mozzarella, jamón cocido, corazones de alcachofa, champiñones y aceitunas negras de Aragón.',
+   'm.sol':'Tomate San Marzano, mozzarella, anchoas de l’Escala, alcaparras, tomates cherry y orégano fresco.','m.tramuntana':'Mozzarella, queso de cabra del Empordà, sobrasada artesanal, miel de romero y nueces tostadas.','m.cap':'Tomate, mozzarella, ventresca de atún, cebolla caramelizada, aceitunas negras y perejil.','m.burrata':'Crema suave de trufa negra, mozzarella, burrata fresca entera añadida al salir del horno y rúcula.',
+   'm.tiramisu':'Receta tradicional con mascarpone italiano, café espresso recién hecho y cacao amargo.','m.panna':'Nata cocida con vainilla natural de Madagascar y coulis de frutos rojos de temporada.','m.vino':'Selección de tintos, blancos y rosados de bodegas locales de la comarca. Copa o botella.','m.birra':'Cerveza artesanal de la Costa Brava, Moretti bien fría y Aperol Spritz para empezar la noche.',
+   'nit.h2':'Buen comer.<br>Buena compañía.','nit.p':'En Sol de Nit nos gusta que las cosas sean sencillas: una buena pizza, una mesa compartida y tiempo para disfrutar de la noche.','nit.pull':'La pizza está mejor cuando la mesa está llena.','nit.note':'Port de la Selva, en el Alt Empordà. Una pizza romana, hecha para compartir, y nada que recorte la noche.','nit.source':'Sin prisas',
+   'terraza.h2':'Una terraza tranquila a dos minutos del mar.','terraza.p':'Escondidos entre las calles de piedra de Port de la Selva, lejos del ruido del paseo, encendemos el horno cada tarde para recibirte en nuestra terraza o en el comedor interior.','terraza.c1tag':'Terraza','terraza.c1t':'Al aire libre','terraza.c1d':'Ambiente familiar, ideal para las cenas de verano.','terraza.c2tag':'Para llevar','terraza.c2t':'En 20 minutos','terraza.c2d':'Pide por teléfono y recoge sin esperas.',
+   'reservas.h2':'Reserva tu mesa o pide para llevar.','reservas.p':'En verano te recomendamos reservar con antelación para garantizar sitio en la terraza.','reservas.tab1':'Reservar mesa','reservas.tab2':'Pedir para llevar','reservas.mesaT':'Llámanos y te confirmamos la mesa.','reservas.llevarT':'Recogida en unos 20 minutos.','reservas.mail':'Escríbenos','reservas.mesaN':'De lunes a sábado por la noche. Confirmamos la mesa por teléfono en unos minutos.','reservas.llevarN':'Escríbenos qué quieres y a qué hora lo recoges. Encendemos el horno cuando llega el pedido.','reservas.aviso':'Las peticiones se envían por correo electrónico o teléfono. Este web no guarda ningún dato personal.',
+   'sede.hoursT':'Horarios','sede.h1':'Lunes – Jueves','sede.h2':'Viernes – Sábado','sede.map':'Abre en el mapa ↗','sede.mail':'Escríbenos · dlopez@fooday.es','sede.ig':'@soldenitsm',
+   'bar.carta':'La carta','bar.reservar':'Reservar','bar.trucar':'Llamar',
+   'foot.tag1':'Pizza romana · fina y crujiente.','foot.tag2':'Hecha para compartir, sin prisas.','foot.legal':'Información legal del servicio y tratamiento de datos.'},
+  fr:{'nav.pizza':'la pizza','nav.carta':'la carte','nav.nit':'la soirée','nav.where':'où nous trouver',
+   'folio.hero':'Page 01 / 07','folio.massa':'Page 02 / 07 — La pâte','folio.carta':'Page 03 / 07 — La carte','folio.nit':'Page 04 / 07 — La soirée','folio.terraza':'Page 05 / 07 — La terrasse','folio.reservas':'Page 06 / 07 — Réservations','folio.sede':'Page 07 / 07 — Où nous trouver',
+   'hero.badge':'Ouvert ce soir · 20:00 – 23:30','hero.h1':'Une bonne pizza.<br><span class="tint">Une grande soirée.</span>','hero.lede':'Pâte légère, bords dorés et ce plaisir simple de poser la pizza au centre de la table.','hero.note':'À partager · sans hâte','hero.cta1':'Venez le soir','hero.cta2':'Où nous trouver',
+   'plate.fig':'Fig. 1 — Pizza romaine, vue de dessus','plate.roma':'coupe romaine','plate.classic':'coupe classique','plate.massa':'pâte','plate.tomquet':'tomate','plate.tallat':'coupe',
+   'massa.h2':'Fine de base.<br><em>Grande de goût.</em>','massa.p1':'La pizza romaine a une manière particulière de nous réunir : une base fine, croustillante et légère, pensées pour être coupée, goûtée et partagée.','massa.p2':'Sans hâte : la pâte doit être légère et le bord doré, rien de plus. L’essentiel est qu’elle arrive à table encore chaude.',
+   'massa.s1t':'Format','massa.s1v':'Pizza romaine','massa.s2t':'Base','massa.s2v':'Fine et légère','massa.s3t':'Bordure','massa.s3v':'Dorée et croustillante','massa.s4t':'Servi','massa.s4v':'À partager',
+   'carta.title':'Notre carte.','carta.sub':'Pâte fine et croustillante préparée chaque jour, tomates San Marzano, mozzarella fior di latte et saveurs de l’Empordà.','carta.note':'Prix TTC. Sans gluten, sur demande.','carta.tab1':'Classiques','carta.tab2':'Spécialités maison','carta.tab3':'Desserts et vins',
+   'm.margherita':'Tomates San Marzano, mozzarella fior di latte, basilic frais et huile d’olive vierge extra de l’Empordà.','m.prosciutto':'Tomate, mozzarella, jambon cuit italien de qualité, champignons frais lamellés et origan.','m.diavola':'Tomates San Marzano, mozzarella, salami piquant calabrais, piment et un peu d’huile pimentée.','m.quattro':'Base blanche avec mozzarella, gorgonzola doux, provolone, parmesan affiné et poivre noir fraîchement moulu.','m.vegetariana':'Tomate, mozzarella, courgette, aubergine grillée, poivron rouge, oignon rouge et olives noires.','m.capricciosa':'Tomate, mozzarella, jambon cuit, cœurs d’artichaut, champignons et olives noires d’Aragon.',
+   'm.sol':'Tomates San Marzano, mozzarella, anchois de l’Escala, câpres, tomates cerises et origan frais.','m.tramuntana':'Mozzarella, fromage de chèvre de l’Empordà, saucisse artisanale, miel de romarin et noix grillées.','m.cap':'Tomate, mozzarella, ventre de thon, oignon caramélisé, olives noires et persil.','m.burrata':'Crème suave de truffe noire, mozzarella, burrata fraîche entière ajoutée à la sortie du four et roquette.',
+   'm.tiramisu':'Recette traditionnelle au mascarpone italien, café espresso fraîchement fait et cacao amer.','m.panna':'Crème cuite à la vanille naturelle de Madagascar et coulis de fruits rouges de saison.','m.vino':'Sélection de rouges, blancs et rosés de caves locales de la région. Verre ou bouteille.','m.birra':'Bière artisanale de la Costa Brava, Moretti bien fraîche et Aperol Spritz pour commencer la soirée.',
+   'nit.h2':'Bien manger.<br>Bonne compagnie.','nit.p':'Chez Sol de Nit, nous aimons les choses simples : une bonne pizza, une table partagée et le temps de savourer la soirée.','nit.pull':'La pizza est meilleure quand la table est pleine.','nit.note':'Port de la Selva, dans l’Alt Empordà. Une pizza romaine, faite pour être partagée, et rien qui presse la soirée.','nit.source':'Sans hâte',
+   'terraza.h2':'Une terrasse paisible à deux minutes de la mer.','terraza.p':'Nichés dans les ruelles en pierre de Port de la Selva, loin de l’agitation du front de mer, nous allumons le four chaque après-midi pour vous accueillir en terrasse ou en salle.','terraza.c1tag':'Terrasse','terraza.c1t':'En plein air','terraza.c1d':'Ambiance familiale, idéale pour les dîners d’été.','terraza.c2tag':'À emporter','terraza.c2t':'En 20 minutes','terraza.c2d':'Commandez par téléphone et retirez sans attendre.',
+   'reservas.h2':'Réservez une table ou commandez à emporter.','reservas.p':'En été, nous vous recommandons de réserver à l’avance pour garantir une place sur la terrasse.','reservas.tab1':'Réserver une table','reservas.tab2':'À emporter','reservas.mesaT':'Appelez-nous, nous confirmons votre table.','reservas.llevarT':'Retrait en une vingtaine de minutes.','reservas.mail':'Écrivez-nous','reservas.mesaN':'Du lundi au samedi le soir. Nous confirmons votre table par téléphone en quelques minutes.','reservas.llevarN':'Dites-nous ce que vous voulez et l’heure de retrait. Nous allumons le four dès que la commande arrive.','reservas.aviso':'Les demandes sont envoyées par e-mail ou téléphone. Ce site ne conserve aucune donnée personnelle.',
+   'sede.hoursT':'Horaires','sede.h1':'Lundi – Jeudi','sede.h2':'Vendredi – Samedi','sede.map':'Ouvrir la carte ↗','sede.mail':'Écrivez-nous · dlopez@fooday.es','sede.ig':'@soldenitsm',
+   'bar.carta':'La carte','bar.reservar':'Réserver','bar.trucar':'Appeler',
+   'foot.tag1':'Pizza romaine · fine et croustillante.','foot.tag2':'Faite pour être partagée, sans hâte.','foot.legal':'Informations légales sur le service et le traitement des données.'},
+  en:{'nav.pizza':'the pizza','nav.carta':'the menu','nav.nit':'the night','nav.where':'find us',
+   'folio.hero':'Page 01 / 07','folio.massa':'Page 02 / 05 — The dough','folio.carta':'Page 03 / 05 — The menu','folio.nit':'Page 03 / 05 — The night','folio.terraza':'Page 04 / 05 — The terrace','folio.reservas':'Page 05 / 05 — Bookings','folio.sede':'Page 05 / 05 — Find us',
+   'hero.badge':'Open tonight · 20:00 – 23:30','hero.h1':'A good pizza.<br><span class="tint">A great night.</span>','hero.lede':'Light dough, golden edges and that simple pleasure of setting the pizza in the middle of the table.','hero.note':'Made to share · no rush','hero.cta1':'Join us tonight','hero.cta2':'Find us',
+   'plate.fig':'Fig. 1 — Roman pizza, top view','plate.roma':'roman cut','plate.classic':'classic cut','plate.massa':'dough','plate.tomquet':'tomato','plate.tallat':'cut',
+   'massa.h2':'Thin at the base.<br><em>Big on flavour.</em>','massa.p1':'Roman pizza has a particular way of bringing us together: a thin, crisp, light base, made to be cut, tasted and shared.','massa.p2':'No rush: the dough must be light and the edge golden, nothing more. What matters is that it reaches the table while it is still hot.',
+   'massa.s1t':'Style','massa.s1v':'Roman pizza','massa.s2t':'Base','massa.s2v':'Thin and light','massa.s3t':'Edge','massa.s3v':'Golden and crisp','massa.s4t':'Served','massa.s4v':'Made to share',
+   'carta.title':'Our menu.','carta.sub':'Crisp thin-crust dough made fresh daily, San Marzano tomatoes, fior di latte mozzarella and Empordà flavours.','carta.note':'Prices include VAT. Gluten-free on request.','carta.tab1':'Classics','carta.tab2':'House specials','carta.tab3':'Desserts and wine',
+   'm.margherita':'San Marzano tomatoes, fior di latte mozzarella, fresh basil and extra virgin olive oil from Empordà.','m.prosciutto':'Tomato, mozzarella, high-quality Italian cured ham, fresh sliced mushrooms and oregano.','m.diavola':'San Marzano tomatoes, mozzarella, Calabrian spicy salami, guindilla and a touch of chilli oil.','m.quattro':'White base with mozzarella, sweet gorgonzola, provolone, aged parmesan and freshly ground black pepper.','m.vegetariana':'Tomato, mozzarella, courgette, roasted aubergine, red pepper, red onion and black olives.','m.capricciosa':'Tomato, mozzarella, cured ham, artichoke hearts, mushrooms and black olives from Aragon.',
+   'm.sol':'San Marzano tomatoes, mozzarella, l’Escala anchovies, capers, cherry tomatoes and fresh oregano.','m.tramuntana':'Mozzarella, Empordà goat cheese, artisan sobrassada, rosemary honey and toasted walnuts.','m.cap':'Tomato, mozzarella, belly of tuna, caramelised onion, black olives and parsley.','m.burrata':'Smooth black truffle cream, mozzarella, whole fresh burrata added straight from the oven and rocket.',
+   'm.tiramisu':'Traditional recipe with Italian mascarpone, freshly made espresso coffee and bitter cocoa.','m.panna':'Cream set with natural Madagascan vanilla and seasonal red fruit coulis.','m.vino':'Selection of reds, whites and rosés from local wineries. Glass or bottle.','m.birra':'Craft beer from the Costa Brava, ice-cold Moretti and an Aperol Spritz to start the night.',
+   'nit.h2':'Good food.<br>Good company.','nit.p':'At Sol de Nit we like things simple: a good pizza, a shared table and time to enjoy the night.','nit.pull':'Pizza is best when the table is full.','nit.note':'Port de la Selva, in Alt Empordà. A Roman pizza, made to share, and nothing that rushes the night.','nit.source':'No rush',
+   'terraza.h2':'A quiet terrace two minutes from the sea.','terraza.p':'Tucked away in the stone streets of Port de la Selva, away from the noise of the promenade, we light the oven every afternoon to welcome you on the terrace or indoors.','terraza.c1tag':'Terrace','terraza.c1t':'Outdoors','terraza.c1d':'A friendly setting, ideal for summer dinners.','terraza.c2tag':'Takeaway','terraza.c2t':'In 20 minutes','terraza.c2d':'Order by phone and pick up without waiting.',
+   'reservas.h2':'Book a table or order for pickup.','reservas.p':'During summer we recommend booking ahead to secure a spot on the terrace.','reservas.tab1':'Book a table','reservas.tab2':'Pickup order','reservas.mesaT':'Call us and we will confirm your table.','reservas.llevarT':'Pickup in about 20 minutes.','reservas.mail':'Write to us','reservas.mesaN':'Monday to Saturday evenings. We confirm your table by phone within minutes.','reservas.llevarN':'Tell us what you would like and when to pick it up. We light the oven when the order comes in.','reservas.aviso':'Requests are sent by email or phone. This site stores no personal data.',
+   'sede.hoursT':'Hours','sede.h1':'Monday – Thursday','sede.h2':'Friday – Saturday','sede.map':'Open in maps ↗','sede.mail':'Write to us · dlopez@fooday.es','sede.ig':'@soldenitsm',
+   'bar.carta':'Menu','bar.reservar':'Book','bar.trucar':'Call',
+   'foot.tag1':'Roman pizza · thin and crisp.','foot.tag2':'Made to share, no rush.','foot.legal':'Legal information on the service and data processing.'}
+  };
+
+  var CUT_NOTES={
+    ca:{roma:'El tallat romà: vuit talls en quadrants, com a Roma.',classic:'El tallat clàssic: vuit gajos des del centre.'},
+    es:{roma:'El corte romano: ocho cortes en cuadrantes, como en Roma.',classic:'El corte clásico: ocho gajos desde el centro.'},
+    fr:{roma:'La coupe romaine : huit parts en quadrants, comme à Rome.',classic:'La coupe classique : huit parts depuis le centre.'},
+    en:{roma:'The Roman cut: eight pieces in quadrants, as in Rome.',classic:'The classic cut: eight slices from the centre.'}
+  };
+
+  var MAIL={
+    ca:{mesa:{s:'Reserva taula',b:'Hola, vull reservar una taula per a [dia] a les [hora]. El meu telèfon: [telèfon].'},llevar:{s:'Comandament per emportar',b:'Hola, vull recollir [pizzes] a les [hora]. El meu telèfon: [telèfon].'}},
+    es:{mesa:{s:'Reserva de mesa',b:'Hola, quiero reservar una mesa para el [dia] a las [hora]. Mi teléfono: [teléfono].'},llevar:{s:'Pedido para recoger',b:'Hola, quiero recoger [pizzas] a las [hora]. Mi teléfono: [teléfono].'}},
+    fr:{mesa:{s:'Réservation de table',b:'Bonjour, je souhaite réserver une table le [jour] à [heure]. Mon téléphone : [téléphone].'},llevar:{s:'Commande à emporter',b:'Bonjour, je souhaite retirer [pizzas] à [heure]. Mon téléphone : [téléphone].'}},
+    en:{mesa:{s:'Table booking',b:'Hello, I would like to book a table on [day] at [time]. My phone number: [phone].'},llevar:{s:'Pickup order',b:'Hello, I would like to pick up [pizzas] at [time]. My phone number: [phone].'}}
+  };
+
+  var root=document.documentElement;
+  var lang='ca';
+  var note=document.getElementById('cutNote');
+  var sets={roma:document.getElementById('cutRoma'),classic:document.getElementById('cutClassic')};
+  var cutMode='roma';
+
+  function applyLang(next){
+    if(!I18N[next]) return;
+    lang=next;
+    var dict=I18N[next];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v=dict[el.getAttribute('data-i18n')];
+      if(v!==undefined) el.textContent=v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v=dict[el.getAttribute('data-i18n-html')];
+      if(v!==undefined) el.innerHTML=v;
+    });
+    document.querySelectorAll('[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===next));
+    });
+    if(note) note.textContent=CUT_NOTES[next][cutMode];
+    document.querySelectorAll('[data-mail]').forEach(function(a){
+      var m=MAIL[next]&&MAIL[next][a.getAttribute('data-mail')];
+      if(m) a.href='mailto:dlopez@fooday.es?subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b);
+    });
+    root.setAttribute('lang',next);
+  }
+
+  document.querySelectorAll('[data-lang]').forEach(function(btn){
+    btn.addEventListener('click',function(){applyLang(btn.getAttribute('data-lang'))});
+  });
+
+  /* --- pestanyes (carta i reserves) --- */
+  document.querySelectorAll('[role="tablist"]').forEach(function(list){
+    var scope=list.closest('.sheet')||document;
+    list.querySelectorAll('button[role="tab"]').forEach(function(tab){
+      tab.addEventListener('click',function(){
+        list.querySelectorAll('button[role="tab"]').forEach(function(t){
+          var on=t===tab;
+          t.setAttribute('aria-selected',on?'true':'false');
+          t.setAttribute('tabindex',on?'0':'-1');
+        });
+        scope.querySelectorAll('.tab-panel').forEach(function(p){
+          p.hidden=p.id!==tab.getAttribute('aria-controls');
+        });
+      });
+    });
+  });
 
   /* --- tallat romà / clàssic --- */
-  var notes={roma:'El tallat romà: vuit talls en quadrants, com a Roma.',classic:'El tallat clàssic: vuit gajos des del centre.'};
-  var sets={roma:document.getElementById('cutRoma'),classic:document.getElementById('cutClassic')};
-  var note=document.getElementById('cutNote');
   document.querySelectorAll('[data-cut]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var mode=btn.getAttribute('data-cut');
+      cutMode=mode;
       document.querySelectorAll('[data-cut]').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn))});
       Object.keys(sets).forEach(function(key){
         var set=sets[key],active=key===mode;
@@ -518,7 +838,7 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
         set.classList.remove('draw');
         if(active){void set.getBoundingClientRect();set.classList.add('draw')}
       });
-      note.textContent=notes[mode];
+      if(note) note.textContent=CUT_NOTES[lang][mode];
     });
   });
 
@@ -532,7 +852,6 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
   }else{
     blocks.forEach(function(b){b.classList.add('in')});
   }
-  /* xarxa de seguretat: si el script falla, el contingut no queda amagat */
   window.setTimeout(function(){blocks.forEach(function(b){b.classList.add('in')})},2500);
 
   /* --- avís de cookies --- */
@@ -550,6 +869,8 @@ dialog button:hover{border-color:var(--tomato);color:var(--tomato-deep)}
   document.querySelectorAll('dialog button').forEach(function(b){
     b.addEventListener('click',function(){b.closest('dialog').close()});
   });
+
+  applyLang('ca');
 })();
 </script>
 </body>

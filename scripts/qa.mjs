@@ -34,6 +34,7 @@ const flag = (name, fallback) => {
 const outDir = resolve(flag('out', 'shots'));
 const settleMs = Number(flag('wait', 2200));
 const only = flag('only', null);
+const lang = flag('lang', null);
 const file = resolve(target);
 const url = pathToFileURL(file).href;
 
@@ -258,6 +259,10 @@ function staticChecks() {
     ['muted', 'paper', 4.5],
     ['muted', 'paper-2', 4.5],
     ['muted', 'paper-3', 4.5],
+    ['body', 'surface-low', 4.5],
+    ['muted', 'surface-low', 4.5],
+    ['blue', 'paper', 4.5],
+    ['blue', 'surface-low', 4.5],
     ['tomato-deep', 'paper', 4.5],
     ['tomato', 'paper', 3],
     ['paper', 'ink', 4.5],
@@ -385,7 +390,11 @@ try {
       await shot('desktop-early');
     }
     await new Promise((r) => setTimeout(r, settleMs));
-    const path = await shot(view.name);
+    if (lang) {
+      await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-lang="${lang}"]').click()` }, sessionId);
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    const path = await shot(lang ? `${view.name}-${lang}` : view.name);
     const qa = await cdp.send('Runtime.evaluate', { expression: QA_JS, returnByValue: true }, sessionId);
     // scroll paso a paso para disparar los reveals y comprobar que nada queda oculto
     await cdp.send('Runtime.evaluate', { expression: 'window.__qaScroll=async()=>{const h=document.body.scrollHeight;for(let y=0;y<=h;y+=Math.round(window.innerHeight*0.6)){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}window.scrollTo(0,h);await new Promise(r=>setTimeout(r,400))}', awaitPromise: true }, sessionId);
@@ -411,11 +420,35 @@ try {
   await new Promise((r) => setTimeout(r, 600));
   interacciones.tallat = JSON.parse(
     await evalValue(
-      "JSON.stringify({estats:[...document.querySelectorAll('[aria-pressed]')].map(b=>b.dataset.cut+'='+b.getAttribute('aria-pressed')),nota:document.getElementById('cutNote').textContent,roma:getComputedStyle(document.getElementById('cutRoma')).opacity,classic:getComputedStyle(document.getElementById('cutClassic')).opacity})"
+      "JSON.stringify({estats:[...document.querySelectorAll('[data-cut][aria-pressed]')].map(b=>b.dataset.cut+'='+b.getAttribute('aria-pressed')),nota:document.getElementById('cutNote').textContent,roma:getComputedStyle(document.getElementById('cutRoma')).opacity,classic:getComputedStyle(document.getElementById('cutClassic')).opacity})"
     )
   );
   await evalValue("document.querySelector('[data-cut=\"roma\"]').click()");
   await new Promise((r) => setTimeout(r, 400));
+  /* pestanyes de la carta i de les reserves */
+  await evalValue("document.getElementById('tab-especials').click()");
+  await new Promise((r) => setTimeout(r, 250));
+  interacciones.pestanyaCarta = JSON.parse(await evalValue(
+    "JSON.stringify({especials:!document.getElementById('panel-especials').hidden,classiques:document.getElementById('panel-classiques').hidden,selected:document.getElementById('tab-especials').getAttribute('aria-selected')})"
+  ));
+  await evalValue("document.getElementById('tab-classiques').click()");
+  await evalValue("document.getElementById('tab-llevar').click()");
+  await new Promise((r) => setTimeout(r, 250));
+  interacciones.pestanyaReserves = JSON.parse(await evalValue(
+    "JSON.stringify({llevar:!document.getElementById('panel-llevar').hidden,mesa:document.getElementById('panel-mesa').hidden})"
+  ));
+  await evalValue("document.getElementById('tab-mesa').click()");
+  /* canvi d'idioma */
+  await evalValue("document.querySelector('[data-lang=\"en\"]').click()");
+  await new Promise((r) => setTimeout(r, 250));
+  interacciones.idioma = JSON.parse(
+    await evalValue(
+      "JSON.stringify({lang:document.documentElement.lang,titular:document.querySelector('h1').innerText.replace(/\\s+/g,' ').trim(),preu:document.querySelector('.menu-price').textContent,mailto:(document.querySelector('[data-mail=\"mesa\"]').href||'').slice(0,60)})"
+    )
+  );
+  await evalValue("document.querySelector('[data-lang=\"ca\"]').click()");
+  await new Promise((r) => setTimeout(r, 200));
+  interacciones.idiomaTornat = await evalValue("document.documentElement.lang");
   await evalValue("document.querySelector('[data-legal=\"legal\"]').click()");
   interacciones.dialogoLegal = await evalValue("String(document.getElementById('legal').open)");
   await evalValue("document.getElementById('legal').close()");
@@ -456,6 +489,11 @@ try {
     if (!t || Number(t.classic) < 0.95) problemas.push('el grupo de línies del tallat clàssic no se muestra tras cambiar');
     if (report.interacciones.dialogoLegal !== 'true') problemas.push('el diàleg legal no se abre');
     if (!report.interacciones.cookies.ocult || report.interacciones.cookies.guardat !== '1') problemas.push('el avís de cookies no s\'amaga ni es desa l\'emmagatzematge');
+    if (report.interacciones.pestanyaCarta && !(report.interacciones.pestanyaCarta.especials && report.interacciones.pestanyaCarta.classiques)) problemas.push('les pestanyes de la carta no canvien de panell');
+    if (report.interacciones.pestanyaReserves && !(report.interacciones.pestanyaReserves.llevar && report.interacciones.pestanyaReserves.mesa)) problemas.push('les pestanyes de reserves no canvien de panell');
+    const idi = report.interacciones.idioma;
+    if (idi && (idi.lang !== 'en' || !/good pizza/i.test(idi.titular) || !/€/.test(idi.preu) || !/^mailto:/.test(idi.mailto))) problemas.push('el canvi d\'idioma no aplica els textos');
+    if (report.interacciones.idiomaTornat !== 'ca') problemas.push('no es pot tornar al català');
   }
 
   report.problemas = problemas;
