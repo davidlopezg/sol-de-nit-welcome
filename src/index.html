@@ -46,6 +46,10 @@ h1 em{color:var(--tomato);font-weight:400}
 .hero-art:before{content:"";position:absolute;z-index:-1;width:90%;aspect-ratio:1;border-radius:50%;background:var(--cream);top:50%;left:50%;transform:translate(-50%,-50%)}
 .pizza-svg{width:min(100%,720px);height:auto;overflow:visible;display:block;filter:drop-shadow(0 26px 20px #33271b18)}
 .pizza{transform-origin:350px 330px;animation:pizza-float 8s ease-in-out infinite}
+.hero-art[data-scene="1"] .pizza{animation-name:pizza-float-one}
+.hero-art[data-scene="2"] .pizza{animation-name:pizza-float-two}
+@keyframes pizza-float-one{0%,100%{transform:translateY(-5px) rotate(4deg) scale(.96)}50%{transform:translateY(-16px) rotate(7deg) scale(.96)}}
+@keyframes pizza-float-two{0%,100%{transform:translateY(3px) rotate(-4deg) scale(1.03)}50%{transform:translateY(-9px) rotate(-7deg) scale(1.03)}}
 .topping{transform-box:fill-box;transform-origin:center;animation:topping-drift 6s ease-in-out infinite}
 .topping.t2{animation-delay:-2s}.topping.t3{animation-delay:-4s}
 .spark{transform-box:fill-box;transform-origin:center;animation:twinkle 4s ease-in-out infinite}
@@ -164,7 +168,7 @@ dialog h2{font:42px var(--serif);letter-spacing:-.04em}
 <div class="hero-actions"><a class="primary" href="#pizza">Descobreix la pizza <span class="arrow-disc" aria-hidden="true">↗</span></a><a class="text-link" href="#filosofia">La nostra manera</a></div>
 <div class="hero-foot" id="hero-foot">Feta per compartir · sense presses</div>
 </div>
-<div class="hero-art" role="img" aria-label="Il·lustració d'una pizza romana amb tomàquet, olives i alfàbrega">
+<div class="hero-art" role="group" aria-roledescription="carrusel" aria-label="Il·lustració d'una pizza romana amb tomàquet, olives i alfàbrega">
 <svg class="pizza-svg" viewBox="0 0 700 650" aria-hidden="true">
 <circle class="orbit" cx="350" cy="330" r="285"/>
 <g class="pizza">
