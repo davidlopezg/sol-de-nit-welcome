@@ -20,9 +20,10 @@
  */
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { join, resolve, extname, dirname } from 'node:path';
 
 /* ---------- argumentos ---------- */
 const argv = process.argv.slice(2);
@@ -36,9 +37,33 @@ const settleMs = Number(flag('wait', 2200));
 const only = flag('only', null);
 const lang = flag('lang', null);
 const file = resolve(target);
-const url = pathToFileURL(file).href;
 
 mkdirSync(outDir, { recursive: true });
+
+/* ---------- servidor local estático (Vercel publica el repo entero) ---------- */
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
+  '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon',
+};
+function startServer(rootDir) {
+  const server = createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url, 'http://localhost');
+      let p = decodeURIComponent(url.pathname);
+      if (p.endsWith('/')) p += 'index.html';
+      const target = join(rootDir, p);
+      if (!target.startsWith(rootDir)) { res.writeHead(403); return res.end(); }
+      const data = await readFile(target);
+      res.writeHead(200, { 'content-type': MIME[extname(target)] || 'application/octet-stream' });
+      res.end(data);
+    } catch {
+      res.writeHead(404); res.end('not found');
+    }
+  });
+  return new Promise((res) => server.listen(0, '127.0.0.1', () => res({ server, port: server.address().port })));
+}
 
 /* ---------- utilidades ---------- */
 const exec = (cmd, args) => {
@@ -294,20 +319,33 @@ function staticChecks() {
     dialogo: k,
     estado: !legalBase ? 'sin referencia' : legalBase[k] === legalNow[k] ? 'idéntico' : 'MODIFICADO',
   }));
+  /* la copia de la raíz debe ser byte-idéntica: es la que se sirve en "/" */
+  const rootCopy = resolve(dirname(file), '..', 'index.html');
+  let raiz = 'no existe';
+  if (existsSync(rootCopy)) {
+    raiz = readFileSync(rootCopy, 'utf8') === src ? 'idéntica' : 'DESINCRONIZADA';
+  }
   return {
     smells,
     contrastChecks,
     revealGatedOnJs: jsClass && revealGated && jsInHead,
     legal,
+    raiz,
     bytes: Buffer.byteLength(src),
   };
 }
 
 /* ---------- ejecución ---------- */
-const report = { archivo: file, url, generadoEn: new Date().toISOString() };
+const report = { archivo: file, generadoEn: new Date().toISOString() };
 let exitCode = 0;
+let httpServer = null;
 
 try {
+  const repoRoot = resolve(dirname(file), '..');
+  const served = await startServer(repoRoot);
+  httpServer = served.server;
+  const url = `http://127.0.0.1:${served.port}/${file.startsWith(repoRoot) ? file.slice(repoRoot.length + 1) : file}`;
+  report.url = url;
   const chrome = findChrome();
   if (!chrome) {
     console.error('No encuentro Chromium. Instálalo con:  pkg install chromium');
@@ -342,7 +380,8 @@ try {
       failedRequests.push(`${p.response.status} ${p.response.url.slice(0, 120)}`);
     }
     if (msg.method === 'Network.requestWillBeSent' && /^https?:/.test(p.request?.url || '')) {
-      externalHosts.add(new URL(p.request.url).host);
+      const host = new URL(p.request.url).host;
+      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host)) externalHosts.add(host);
     }
   });
 
@@ -481,6 +520,8 @@ try {
   if (contrastFail.length) problemas.push('contraste: ' + contrastFail.map((c) => c.par).join(', '));
   const legalChanged = report.estatico.legal.filter((l) => l.estado === 'MODIFICADO');
   if (legalChanged.length) problemas.push('textos legales modificados: ' + legalChanged.map((l) => l.dialogo).join(', '));
+  if (report.estatico.raiz === 'DESINCRONIZADA') problemas.push('el index.html de la raíz no coincide con src/index.html (se sirve en "/")');
+  if (report.estatico.raiz === 'no existe') problemas.push('falta el index.html de la raíz (Vercel sirve el repo entero)');
   if (!report.estatico.revealGatedOnJs) problemas.push('los .reveal no están condicionados a html.js (la página quedaría en blanco sin JS)');
   if (report.interacciones) {
     const t = report.interacciones.tallat;
@@ -502,6 +543,7 @@ try {
   cdp.close();
   proc.kill('SIGKILL');
   rmSync(userDataDir, { recursive: true, force: true });
+  if (httpServer) httpServer.close();
 } catch (err) {
   report.error = String(err && err.stack ? err.stack : err);
   exitCode = 2;
