@@ -229,7 +229,7 @@ dialog::backdrop{background:#17171399}dialog h2{font:36px var(--serif)}
   });
   requestAnimationFrame(()=>{
    incoming.querySelectorAll('[data-layer]').forEach(el=>{
-    el.style.transition='transform 850ms cubic-bezier(.22,.8,.3,1),opacity 850ms cubic-bezier(.22,.8,.3,1)';
+    el.style.transition='translate 850ms cubic-bezier(.22,.8,.3,1),opacity 850ms cubic-bezier(.22,.8,.3,1)';
     el.style.translate='0 0';
    });
    old.style.transition=reduced?'none':'clip-path 850ms cubic-bezier(.22,.8,.3,1)';
