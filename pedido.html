@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido para recoger · Sol de Nit</title>
+<meta name="description" content="Haz tu pedido para recoger en Sol de Nit, La Selva de Mar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf8f1;--surface:#fffdf8;--ink:#171713;--muted:#77766f;--line:#e4ded2;--red:#b53c27;--blue:#123d60;--soft:#f1ece2;--u:clamp(0px,1vw,1px)}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.mono{font-family:"IBM Plex Mono",monospace}.serif{font-family:"Bodoni Moda",Georgia,serif}
+.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);background:rgba(251,248,241,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.sun{width:34px;height:34px;border-radius:50%;background:var(--red);color:white;display:grid;place-items:center;font-size:19px}.brand strong{font:500 22px "Bodoni Moda",serif}.brand small{display:block;color:var(--muted);font:10px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-top:1px}
+.top-right{display:flex;align-items:center;gap:22px;font-size:12px}.back{color:var(--muted)}.cart-pill{border:1px solid var(--ink);border-radius:99px;padding:10px 15px;background:var(--ink);color:white}
+main{max-width:1180px;margin:auto;padding:54px clamp(18px,5vw,64px) 140px}
+.intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:38px}.eyebrow{font:10px "IBM Plex Mono",monospace;letter-spacing:.18em;color:var(--red);text-transform:uppercase}.intro h1{font:400 clamp(44px,7vw,84px)/.98 "Bodoni Moda",serif;letter-spacing:-.045em;margin:12px 0 10px}.intro p{max-width:510px;color:var(--muted);line-height:1.6;margin:0;font-size:14px}.pickup-note{border-left:1px solid var(--line);padding:4px 0 4px 18px;font:11px/1.7 "IBM Plex Mono",monospace;color:var(--muted);white-space:nowrap}.pickup-note b{color:var(--ink);font-weight:500}
+.rule{height:1px;background:var(--line);margin:32px 0}
+.menu-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.menu-head h2{font:400 27px "Bodoni Moda",serif;margin:0}.menu-head span{font:10px "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.1em}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 15px;margin-bottom:12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:10px 18px;font-size:12px;white-space:nowrap;transition:.25s}.tab[aria-selected=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:var(--surface);border:1px solid var(--line);padding:20px 20px 18px;display:flex;flex-direction:column;min-height:180px;transition:border-color .2s,transform .2s}.product:hover{border-color:#b9ad9b;transform:translateY(-2px)}.product-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.product h3{font:500 20px "Bodoni Moda",serif;margin:0}.price{font:12px "IBM Plex Mono",monospace;color:var(--blue);white-space:nowrap;padding-top:5px}.product p{font-size:12px;line-height:1.55;color:var(--muted);margin:11px 0 20px;max-width:52ch}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto}.tag{font:9px "IBM Plex Mono",monospace;color:#89877e;letter-spacing:.1em;text-transform:uppercase}.add{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;background:transparent;display:grid;place-items:center;font-size:20px;line-height:1;transition:.2s}.add:hover{background:var(--red);border-color:var(--red);color:white}
+.notice{font:10px/1.5 "IBM Plex Mono",monospace;color:#8a6a39;background:#f5eddd;border:1px solid #e8d9ba;padding:12px 14px;margin:26px 0 0}
+.sticky-cart{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:12px max(18px,calc((100vw - 1050px)/2));background:rgba(251,248,241,.96);border-top:1px solid var(--line);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;gap:20px}.cart-summary{display:flex;align-items:baseline;gap:14px}.cart-count{font:10px "IBM Plex Mono",monospace;color:var(--muted)}.cart-total{font:22px "Bodoni Moda",serif}.continue{background:var(--red);color:white;border:0;border-radius:99px;padding:14px 23px;font-size:12px;letter-spacing:.04em}.continue:disabled{opacity:.45;cursor:not-allowed}
+.drawer-backdrop{position:fixed;inset:0;background:#17171380;z-index:30;display:none}.drawer-backdrop.open{display:block}.drawer{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--paper);padding:28px;overflow:auto;display:flex;flex-direction:column}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font:400 32px "Bodoni Moda",serif;margin:0}.close{border:1px solid var(--line);background:transparent;border-radius:50%;width:36px;height:36px;font-size:20px}.cart-lines{padding:10px 0;flex:1}.empty{color:var(--muted);font-size:13px;padding:30px 0}.line-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.line-item strong{font:500 17px "Bodoni Moda",serif}.line-item small{display:block;color:var(--muted);font:10px "IBM Plex Mono",monospace;margin-top:5px}.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:transparent;border-radius:50%;width:26px;height:26px}.drawer-total{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font:12px "IBM Plex Mono",monospace}.drawer-total strong{font:26px "Bodoni Moda",serif}.checkout{width:100%;margin-top:20px;border:0;border-radius:99px;background:var(--ink);color:white;padding:15px}.demo{font:10px/1.5 "IBM Plex Mono",monospace;color:var(--muted);margin-top:14px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:var(--ink);color:white;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:680px){.top{height:60px;padding:0 16px}.top-right{gap:12px}.back{display:none}main{padding-top:35px}.intro{grid-template-columns:1fr;margin-bottom:26px}.intro h1{font-size:54px}.pickup-note{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;white-space:normal}.products{grid-template-columns:1fr}.product{min-height:156px;padding:17px}.product h3{font-size:19px}.sticky-cart{padding:10px 16px}.continue{padding:13px 18px}.drawer{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/"><span class="sun" aria-hidden="true">✳</span><span><strong>Sol de Nit</strong><small>LA SELVA DE MAR</small></span></a>
+<div class="top-right"><a class="back" href="/">Volver a la web</a><button class="cart-pill" id="openCart" type="button">Mi pedido · <span id="topCount">0</span></button></div>
+</header>
+<main>
+<section class="intro">
+<div><div class="eyebrow">PEDIDO PARA RECOGER · SOL DE NIT</div><h1>Tu mesa,<br>en casa.</h1><p>Elige tus pizzas favoritas y ven a recogerlas al local. Masa fina, horno caliente y el Empordà en cada bocado.</p></div>
+<div class="pickup-note"><b>RECOGIDA EN EL LOCAL</b><br>Carrer de Sant Esteve, 11<br>La Selva de Mar</div>
+</section>
+<div class="rule"></div>
+<section aria-labelledby="menuTitle">
+<div class="menu-head"><h2 id="menuTitle">La carta</h2><span>01 — SELECCIONA</span></div>
+<div class="tabs" role="tablist" aria-label="Categorías de la carta">
+<button class="tab" role="tab" aria-selected="true" data-category="clasicas">Clásicas</button>
+<button class="tab" role="tab" aria-selected="false" data-category="especiales">Especiales</button>
+<button class="tab" role="tab" aria-selected="false" data-category="postres">Postres</button>
+</div>
+<div class="products" id="products" aria-live="polite"></div>
+<div class="notice">PROTOTIPO VISUAL · La carta y los precios proceden del contenido actual de la web y están pendientes de validación. Este entorno no envía pedidos reales.</div>
+</section>
+</main>
+<div class="sticky-cart">
+<div class="cart-summary"><span class="cart-count" id="bottomCount">0 ARTÍCULOS</span><span class="cart-total" id="bottomTotal">0,00 €</span></div>
+<button class="continue" id="continue" type="button" disabled>Revisar pedido</button>
+</div>
+<div class="drawer-backdrop" id="backdrop" aria-hidden="true">
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+<div class="drawer-head"><h2 id="drawerTitle">Tu pedido</h2><button class="close" id="closeCart" aria-label="Cerrar">×</button></div>
+<div class="cart-lines" id="cartLines"></div>
+<div class="drawer-total"><span>TOTAL PROVISIONAL</span><strong id="drawerTotal">0,00 €</strong></div>
+<button class="checkout" id="demoCheckout" type="button">Continuar</button>
+<p class="demo">Modo demostración: no se registra ni se transmite ningún pedido.</p>
+</aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const menu={
+ clasicas:[
+  {id:"margherita",name:"Margherita",price:11.5,description:"Tomate San Marzano, mozzarella fior di latte, albahaca fresca y aceite del Empordà."},
+  {id:"prosciutto",name:"Prosciutto e Funghi",price:13,description:"Tomate, mozzarella, jamón cocido italiano, champiñones frescos y orégano."},
+  {id:"diavola",name:"Diavola",price:13.5,description:"Tomate San Marzano, mozzarella, salami picante calabrés y guindilla."},
+  {id:"quattro",name:"Quattro Formaggi",price:14,description:"Base blanca con mozzarella, gorgonzola dulce, provolone y parmesano curado."}
+ ],
+ especiales:[
+  {id:"sol",name:"Sol de Nit",price:14.5,description:"Tomate San Marzano, mozzarella, anchoas de l'Escala, alcaparras y orégano fresco."},
+  {id:"tramuntana",name:"Tramuntana",price:15,description:"Mozzarella, queso de cabra, sobrasada artesanal, miel de romero y nueces."},
+  {id:"burrata",name:"Burrata & Tartufo",price:16,description:"Crema de trufa negra, mozzarella, burrata fresca entera y rúcula."}
+ ],
+ postres:[
+  {id:"tiramisu",name:"Tiramisú de la casa",price:6.5,description:"Mascarpone italiano, café espresso y cacao amargo."}
+ ]
+};
+const cart=new Map();let category="clasicas";
+const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(n);
+const products=document.getElementById("products");
+function renderProducts(){
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.category===category)));
+ products.innerHTML=menu[category].map(p=>'<article class="product"><div class="product-top"><h3>'+p.name+'</h3><span class="price">'+money(p.price)+'</span></div><p>'+p.description+'</p><div class="product-bottom"><span class="tag">HORNO · MASA FINA</span><button class="add" data-add="'+p.id+'" aria-label="Añadir '+p.name+'">+</button></div></article>').join("");
+}
+function allProducts(){return Object.values(menu).flat()}
+function updateCart(){
+ const entries=[...cart.entries()].filter(([,q])=>q>0);
+ const count=entries.reduce((s,[,q])=>s+q,0);
+ const total=entries.reduce((s,[id,q])=>s+allProducts().find(p=>p.id===id).price*q,0);
+ document.getElementById("topCount").textContent=count;
+ document.getElementById("bottomCount").textContent=count+" ARTÍCULO"+(count===1?"":"S");
+ document.getElementById("bottomTotal").textContent=money(total);
+ document.getElementById("drawerTotal").textContent=money(total);
+ document.getElementById("continue").disabled=count===0;
+ document.getElementById("cartLines").innerHTML=entries.length?entries.map(([id,q])=>{const p=allProducts().find(x=>x.id===id);return '<div class="line-item"><div><strong>'+p.name+'</strong><small>'+money(p.price)+' · '+money(p.price*q)+'</small></div><div class="qty"><button data-qty="'+id+'" data-delta="-1" aria-label="Quitar una unidad">−</button><span>'+q+'</span><button data-qty="'+id+'" data-delta="1" aria-label="Añadir una unidad">+</button></div></div>'}).join(""):'<p class="empty">Tu pedido está vacío. Añade alguna pizza para empezar.</p>';
+}
+function toast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1700)}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;renderProducts()}));
+products.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=b.dataset.add;cart.set(id,(cart.get(id)||0)+1);updateCart();toast("Añadido a tu pedido")});
+document.getElementById("cartLines").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const id=b.dataset.qty,next=(cart.get(id)||0)+Number(b.dataset.delta);if(next<=0)cart.delete(id);else cart.set(id,next);updateCart()});
+const backdrop=document.getElementById("backdrop");
+function openCart(){backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false")}
+function closeCart(){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true")}
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("continue").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeCart()});
+document.getElementById("demoCheckout").addEventListener("click",()=>toast("El envío de pedidos se activará al conectar el backend."));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+renderProducts();updateCart();
+</script>
+</body>
+</html>
