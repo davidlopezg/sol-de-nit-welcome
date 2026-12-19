@@ -11,6 +11,11 @@ Web estática publicada en Vercel: https://sol-de-nit-welcome.vercel.app
 
 - **Fuente única**: `índex.html` (en la raíz, **con tilde en la `í`**). Un solo fichero,
   sin build. Vercel lo sirve gracias al rewrite de `vercel.json` (ver [Vercel](#vercel)).
+- **Dos versiones**:
+  - `índex.html` — **móvil** (una columna, titular a 44 px).
+  - `índex-web.html` — **web** (nav superior, rejilla de 12 columnas, titular a 64 px).
+  `vercel.json` sirve la móvil a quien llega con `User-Agent` de móvil y la web al resto.
+  Rutas fijas para revisar cada una: `/m` (móvil) y `/w` (web).
 - **Diseño**: rediseño móvil a una columna, Tailwind por CDN (`cdn.tailwindcss.com`),
   tipografías por `fonts.googleapis.com`.
 - **Idiomas**: selector CAT / ES / FR / EN en la cabecera, con diccionario i18n completo
@@ -156,12 +161,25 @@ Proyecto `davidlopezgs-projects/sol-de-nit-welcome` (id `prj_KCdPp2fYV7w1UvwqxcY
 
   ```json
   {
-    "rewrites": [{ "source": "/", "destination": "/índex.html" }]
+    "rewrites": [
+      { "source": "/",
+        "has": [{ "type": "header", "key": "User-Agent", "value": ".*Mobile.*" }],
+        "destination": "/índex.html" },
+      { "source": "/", "destination": "/índex-web.html" },
+      { "source": "/m", "destination": "/índex.html" },
+      { "source": "/w", "destination": "/índex-web.html" }
+    ]
   }
   ```
 
-  Así la fuente sigue siendo una sola (sin `index.html` duplicado en la raíz) y la web
-  responde en `https://sol-de-nit-welcome.vercel.app/`.
+  Notas:
+  - `type: "browser"` **no existe** en `vercel.json` (solo en middleware de Next.js): se
+    emula con una condición de cabecera.
+  - El valor de `has` es una **regex de coincidencia completa**: `"Mobile"` no casa,
+    `".*Mobile.*"` sí.
+  - Así la fuente sigue siendo una por versión (nada de `index.html` duplicado en la
+    raíz) y la web responde en `https://sol-de-nit-welcome.vercel.app/`.
+  - `/m` y `/w` fuerzan cada versión, útil para revisar la web en el móvil.
 - **Comprobar un despliegue**:
   ```bash
   vercel ls sol-de-nit-welcome

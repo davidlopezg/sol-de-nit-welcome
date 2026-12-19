@@ -1,0 +1,768 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzería Sol de Nit — La Selva de Mar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a38b43e1a4a1b023===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#B53C27',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D84A32',
+        'light-on-primary-container': '#0F0F0F',
+        'light-secondary': '#00345F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#1D4B7A',
+        'light-on-secondary-container': '#93BBF1',
+        'light-tertiary': '#D84A32',
+        'light-on-tertiary': '#0F0F0F',
+        'light-tertiary-container': '#F5E5DF',
+        'light-on-tertiary-container': '#701000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8F1',
+        'light-on-background': '#171713',
+        'light-surface': '#FBF8F1',
+        'light-surface-dim': '#E6E1D6',
+        'light-surface-bright': '#FBF8F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F1E8',
+        'light-surface-container': '#EFEAE0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DDD7CA',
+        'light-on-surface': '#171713',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#2F2E29',
+        'light-outline': '#55534B',
+        'light-outline-variant': '#D5CFC2',
+        'light-inverse-surface': '#171713',
+        'light-on-inverse-surface': '#FBF8F1',
+        'light-inverse-primary': '#E8A08C',
+        'dark-primary': '#B53C27',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#87210C',
+        'dark-on-primary-container': '#E9A490',
+        'dark-secondary': '#2B5B8F',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-secondary-container': '#1D4B7A',
+        'dark-on-secondary-container': '#93BBF1',
+        'dark-tertiary': '#E8A08C',
+        'dark-on-tertiary': '#0F0F0F',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#EAA895',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-background': '#171713',
+        'dark-surface': '#171713',
+        'dark-surface-dim': '#171713',
+        'dark-surface-bright': '#302F29',
+        'dark-surface-container-lowest': '#12120E',
+        'dark-surface-container-low': '#1F1E1A',
+        'dark-surface-container': '#262520',
+        'dark-surface-container-high': '#302F29',
+        'dark-surface-container-highest': '#3A3932',
+        'dark-on-surface': '#FBF8F1',
+        'dark-surface-variant': '#302F29',
+        'dark-on-surface-variant': '#C8C2B6',
+        'dark-outline': '#A9A49A',
+        'dark-outline-variant': '#3A3932',
+        'dark-inverse-surface': '#FBF8F1',
+        'dark-on-inverse-surface': '#171713',
+        'dark-inverse-primary': '#B53C27',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'serif'],
+        'headline': ['"Playfair Display"', 'serif'],
+        'title': ['"Playfair Display"', 'serif'],
+        'body': ['"Bodoni Moda"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '62px', letterSpacing: '-0.96px', fontWeight: '400' }],
+        'display-lg-mobile': ['44px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '46px', letterSpacing: '-0.44px', fontWeight: '400' }],
+        'headline-lg-mobile': ['34px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.87px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.87px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    /* Titulares en Playfair Display: no tiene eje optical-size, asi que aqui no aplica.
+       El cuerpo sigue en Bodoni Moda, que si lo tiene, con el corte de texto (opsz 11). */
+    .font-body {
+      font-variation-settings: 'opsz' 11;
+    }
+    .font-label {
+      text-transform: uppercase;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface leading-tight">Sol de Nit</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">La Selva de Mar</span>
+        </div>
+      </a>
+
+      <!-- Primary Nav Links -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#carta" data-i18n="navMenu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">La Carta</a>
+        <a href="#terraza" data-i18n="navTerrace" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Terraza</a>
+        <a href="#ubicacion" data-i18n="navLocation" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Horarios y ubicación</a>
+      </nav>
+
+      <!-- Language Selector + Primary CTA -->
+      <div class="flex items-center gap-gutter-md">
+        <div role="group" aria-label="Selector de idioma" class="inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button type="button" data-lang="ca" class="lang-btn px-2.5 py-1 rounded-full font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">CAT</button>
+          <button type="button" data-lang="es" aria-pressed="true" class="lang-btn px-2.5 py-1 rounded-full font-mono text-mono-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">ES</button>
+          <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-full font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">FR</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">EN</button>
+        </div>
+
+        <a href="#reservas" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-i18n="ctaReserve" data-design-text-token="label-lg">Reservar mesa</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (Asymmetric Split) -->
+    <section class="max-w-6xl mx-auto px-gutter-lg py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant w-fit">
+            <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">schedule</span>
+            <span data-i18n="heroBadge" class="font-mono text-mono-sm text-light-on-surface tabular-nums">Abierto esta noche · 20:00 – 23:30</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" data-i18n="heroTitle" class="font-display text-display-lg text-light-on-surface text-balance">Pizzas de masa fina bajo la noche del Empordà</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" data-i18n="heroSubtitle" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">En el corazón de La Selva de Mar, preparamos cada pizza al momento con masa de fermentación lenta, producto de proximidad y una terraza tranquila para cenar sin prisas.</p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#reservas" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+              <span data-i18n="ctaReserve" data-design-text-token="label-lg">Reservar mesa</span>
+            </a>
+
+            <a href="#reservas" onclick="selectBookingTab(&#39;llevar&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span data-i18n="ctaTakeaway" data-design-text-token="label-lg">Pedir para recoger</span>
+            </a>
+
+            <a href="#carta" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+              <span data-i18n="ctaMenu" data-design-text-token="label-lg">Ver la carta</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCD2U4USUiMDlO8G84Ap7GwkunpTj-F4kdrVs1kw9DIvy9sLL6CV4ipOLid_GVCUpTG_-yOSnf61iGI8FQDI-THZWn3s207xKSAc7sYNmtO-5lHHUmbayhMLhdk9AHO6gWHDYYCRRRRUgvKCEpnJjZfYdg2eWM_P7LJeGhpM-wcTlRjtz3zAlq-ovYUNde7OWX1uBMEgw4Kkl25oCs5nfGetc0lxBhPpydhoUlQc_Zp5uactZDsWLXF" alt="Pizza artesanal recién horneada con burrata fresca y albahaca en la terraza de Sol de Nit" class="w-full h-96 object-cover" data-stitch-original-src="dfa45990b952ac34===../../images/hero_pizza_oven.jpg">
+            <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-sm text-light-on-surface">Carrer de Sant Esteve, 11 · La Selva de Mar</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums">@soldenitsm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu / La Carta Section -->
+    <section id="carta" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+      <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <h2 data-i18n="menuTitle" class="font-headline text-headline-lg text-light-on-surface text-balance">Nuestra carta</h2>
+            <p data-i18n="menuSubtitle" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Masa fina y crujiente elaborada cada día, tomate San Marzano, mozzarella fior di latte y sabores del Empordà.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">IVA incluido · Opciones sin gluten bajo petición</span>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+          <div role="tablist" aria-label="Categorías de la carta" class="inline-flex flex-wrap items-center gap-gutter-sm p-1.5 rounded-full bg-light-surface-container border border-light-outline-variant w-fit">
+            <button role="tab" id="tab-clasicas" aria-selected="true" aria-controls="panel-clasicas" tabindex="0" onclick="switchMenuTab(&#39;clasicas&#39;)" class="menu-tab px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-i18n="tabClassics" data-design-text-token="label-lg">Clásicas</span>
+            </button>
+            <button role="tab" id="tab-especiales" aria-selected="false" aria-controls="panel-especiales" tabindex="-1" onclick="switchMenuTab(&#39;especiales&#39;)" class="menu-tab px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high hover:text-light-on-surface">
+              <span data-i18n="tabSpecials" data-design-text-token="label-lg">Especiales de la casa</span>
+            </button>
+            <button role="tab" id="tab-postres" aria-selected="false" aria-controls="panel-postres" tabindex="-1" onclick="switchMenuTab(&#39;postres&#39;)" class="menu-tab px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high hover:text-light-on-surface">
+              <span data-i18n="tabDesserts" data-design-text-token="label-lg">Postres y vinos</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Clásicas -->
+          <div role="tabpanel" id="panel-clasicas" aria-labelledby="tab-clasicas" tabindex="0" class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Margherita</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">11,50 €</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tomate San Marzano, mozzarella fior di latte, albahaca fresca y aceite de oliva virgen extra del Empordà.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Prosciutto e Funghi</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">13,00 €</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tomate, mozzarella, jamón cocido italiano de alta calidad, champiñones frescos laminados y orégano.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Diavola</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">13,50 €</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tomate San Marzano, mozzarella, salami picante calabrés, guindilla y un toque de aceite picante.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Quattro Formaggi</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">14,00 €</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Base blanca con mozzarella, gorgonzola dulce, provolone, parmesano curado y pimienta negra recién molida.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Vegetariana de l&#39;Empordà</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">13,50 €</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tomate, mozzarella, calabacín, berenjena asada, pimiento rojo, cebolla morada y aceitunas negras.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Capricciosa</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">14,00 €</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tomate, mozzarella, jamón cocido, corazones de alcachofa, champiñones y aceitunas negras de Aragón.</p>
+            </article>
+          </div>
+
+          <!-- Panel 2: Especiales -->
+          <div role="tabpanel" id="panel-especiales" aria-labelledby="tab-especiales" tabindex="0" hidden class="menu-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div class="lg:col-span-5 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQ5rSrnRH7_REEWcRdp3mah84VwQp77AQiILR1Gw7mVLw6afuWhJ2qNsBc5t33VrDydsjmDX76I__PsewR7AaHrCv1orCHVAyDRAe-BoWmco7AaO90tdnnH0Ly8s1XC-uQbp40TNFbGVjqzAmkTBFXu-hcE5R1Wb7OiwkYcRO6KboAN_QtppGFAHtcbBGNx57bAdSIu-ekc2hU56w3v-3tNi_5CKYl6rI9ykS4evvj4bwtNtpSXhKv-XN2TWR3rsk" alt="Pizza Sol de Nit con anchoas de l&#39;Escala y alcaparras" class="w-full h-64 object-cover" data-stitch-original-src="af4ba62d02cfc60a===../../images/pizza_anchovies_special.jpg">
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Pizza Sol de Nit</span>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums">14,50 €</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sol de Nit</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">14,50 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tomate San Marzano, mozzarella, anchoas de l&#39;Escala, alcaparras, tomates cherry y orégano fresco.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tramuntana</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">15,00 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Mozzarella, queso de cabra del Empordà, sobrasada artesanal, miel de romero y nueces tostadas.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cap de Creus</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">15,50 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tomate, mozzarella, ventresca de atún, cebolla caramelizada, aceitunas negras y perejil.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Burrata &amp; Tartufo</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">16,00 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Crema suave de trufa negra, mozzarella, burrata fresca entera añadida al salir del horno y rúcula.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panel 3: Postres y vinos -->
+          <div role="tabpanel" id="panel-postres" aria-labelledby="tab-postres" tabindex="0" hidden class="menu-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div class="lg:col-span-5 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaY0Ki2mRLDod9AqXg76Jf0xZ-otPtp9FiAQaRf_gKPAi-5HXh6Ekn0muM3lw9B2wnYfoxtL1Io7w4Z-hvDEJ885DWtM5GikyarW-jtBUmy2b0MnzIDrDeGK2n41xliMdSRguCDHYTmZJpnS9ZB6U-zeQzeUlu0-FVvx5xPGleoLa3rwil1uyhYCXJdLgtRHZDRSgSrz2Q3GEpxx-fD4oCaAeE_2R862sYg0roBkGLd1E_4zuARoTpAKk" alt="Tiramisú casero con cacao amargo" class="w-full h-64 object-cover" data-stitch-original-src="ef1c8970b1b5eab9===../../images/tiramisu_dessert.jpg">
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Tiramisú casero</span>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums">6,50 €</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tiramisú de la casa</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">6,50 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Receta tradicional con mascarpone italiano, café espresso recién hecho y cacao amargo.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Panna Cotta</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">6,00 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Nata cocida con vainilla natural de Madagascar y coulis de frutos rojos de temporada.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Vino D.O. Empordà</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">4,50 € / 18,00 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Selección de tintos, blancos y rosados de bodegas locales de la comarca. Copa o botella.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Birra &amp; Spritz</h3>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">4,20 € / 7,50 €</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Cerveza artesanal de la Costa Brava, Moretti bien fría y Aperol Spritz para empezar la noche.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terrace & Village Atmosphere Section -->
+    <section id="terraza" class="max-w-6xl mx-auto px-gutter-lg py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6lZ-2MK8iyO5kDQ9fNYFjmcj1fOBL2XP7PkED96YWGRrJHtjnx2SukoS8UBw5yg_cWK-eaVbEChcrACRiw16n7Bn-2E21PoIQ4KaTARuN7YqVa4sph7tPaacBbuP-oLL52_F8ugFZ83Qu0K9xrMXWE4kJY4HEwg5NPd-OmgDfmxDQXbuYI9OJT70qkf4FeamdVSjhZ7Iz6FBeh_Xbb29ujkwyClLlKwWNle-XLPN4gFPAycIE8pLmfAz9mTzu" alt="Terraza nocturna entre muros de piedra en La Selva de Mar" class="w-full h-96 object-cover" data-stitch-original-src="6f5894d1d38e8ecc===../../images/terrace_village_night.jpg">
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 data-i18n="terraceTitle" class="font-headline text-headline-lg text-light-on-surface text-balance">Una terraza tranquila a dos minutos del mar</h2>
+          <p data-i18n="terraceBody" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Escondidos entre las calles de piedra de La Selva de Mar, lejos del ruido del paseo, encendemos el horno cada tarde para recibirte en nuestra terraza o en el comedor interior.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">deck</span>
+              <span class="font-title text-title-md text-light-on-surface">Terraza al aire libre</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Ambiente familiar e ideal para cenas de verano.</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">takeout_dining</span>
+              <span class="font-title text-title-md text-light-on-surface">Para llevar en 20 min</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Encarga por teléfono y recoge sin esperas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservations & Takeaway Interactive Dock -->
+    <section id="reservas" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+      <div class="max-w-4xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm text-center items-center">
+          <h2 data-i18n="bookingTitle" class="font-headline text-headline-lg text-light-on-surface text-balance">Reserva tu mesa o pide para llevar</h2>
+          <p data-i18n="bookingSubtitle" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+            En verano te recomendamos reservar con antelación para asegurar sitio en la terraza.
+          </p>
+        </div>
+
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col items-center gap-gutter-lg">
+          <div role="tablist" aria-label="Modo de servicio" class="inline-flex flex-wrap items-center gap-gutter-sm p-1.5 rounded-full bg-light-surface-container border border-light-outline-variant">
+            <button role="tab" id="tab-mesa" aria-selected="true" aria-controls="panel-mesa" tabindex="0" onclick="selectBookingTab(&#39;mesa&#39;)" class="booking-tab inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+              <span data-i18n="tabBookTable" data-design-text-token="label-lg">Reservar mesa</span>
+            </button>
+            <button role="tab" id="tab-llevar" aria-selected="false" aria-controls="panel-llevar" tabindex="-1" onclick="selectBookingTab(&#39;llevar&#39;)" class="booking-tab inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span data-i18n="tabTakeaway" data-design-text-token="label-lg">Pedir para recoger</span>
+            </button>
+          </div>
+
+          <!-- Panel Mesa -->
+          <div role="tabpanel" id="panel-mesa" aria-labelledby="tab-mesa" tabindex="0" class="booking-panel w-full p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+            <form onsubmit="handleBookingSubmit(event, &#39;mesa-confirm&#39;)" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nombre</span>
+                <input type="text" required placeholder="Ej. Marta Puig" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Teléfono</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">call</span>
+                  <input type="tel" required placeholder="686 053 339" inputmode="tel" class="w-full pl-10 pr-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Personas y zona</span>
+                <select class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option>2 personas · Terraza</option>
+                  <option>4 personas · Terraza</option>
+                  <option>6+ personas · Terraza</option>
+                  <option>2 personas · Comedor interior</option>
+                  <option>4 personas · Comedor interior</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Hora</span>
+                <select class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option>20:00</option>
+                  <option>20:45</option>
+                  <option>21:30</option>
+                  <option>22:15</option>
+                </select>
+              </label>
+
+              <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+                <span class="font-body text-body-sm text-light-on-surface-variant">También puedes llamarnos al <strong class="font-mono text-light-on-surface">972 126 404</strong></span>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-i18n="btnConfirmBooking" data-design-text-token="label-lg">Confirmar reserva</span>
+                </button>
+              </div>
+            </form>
+            <div id="mesa-confirm" hidden class="mt-gutter-md p-gutter-md rounded-lg bg-light-surface-container border border-light-primary text-light-on-surface font-body text-body-md">
+              Solicitud recibida. Te confirmaremos tu mesa en unos minutos por teléfono.
+            </div>
+          </div>
+
+          <!-- Panel Llevar -->
+          <div role="tabpanel" id="panel-llevar" aria-labelledby="tab-llevar" tabindex="0" hidden class="booking-panel w-full p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface">Pedido directo por teléfono</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Recogida en Carrer de Sant Esteve, 11 en aprox. 20 minutos.</span>
+                </div>
+                <a href="tel:972126404" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                  <span class="font-mono" data-design-text-token="label-lg">972 126 404</span>
+                </a>
+              </div>
+
+              <form onsubmit="handleBookingSubmit(event, &#39;llevar-confirm&#39;)" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Tu nombre</span>
+                  <input type="text" required placeholder="Ej. Marc Soler" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Hora de recogida</span>
+                  <select class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md">
+                    <option>20:15</option>
+                    <option>20:45</option>
+                    <option>21:15</option>
+                    <option>21:45</option>
+                    <option>22:15</option>
+                  </select>
+                </label>
+                <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">¿Qué pizzas te preparamos?</span>
+                  <input type="text" required placeholder="Ej. 1 Sol de Nit, 1 Margherita, 1 Tiramisú" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+                </label>
+                <div class="md:col-span-2 flex justify-end">
+                  <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90">
+                    <span data-design-text-token="label-lg">Enviar pedido para recoger</span>
+                  </button>
+                </div>
+              </form>
+              <div id="llevar-confirm" hidden class="p-gutter-md rounded-lg bg-light-surface-container border border-light-secondary text-light-on-surface font-body text-body-md">
+                ¡Marchando! Encendemos el horno y te avisamos si necesitamos confirmar algún detalle.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Hours Section -->
+    <section id="ubicacion" class="max-w-6xl mx-auto px-gutter-lg py-section">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">location_on</span>
+          <h3 class="font-title text-title-lg text-light-on-surface">Dónde estamos</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Carrer de Sant Esteve, 11<br>17489 La Selva de Mar, Girona</p>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">schedule</span>
+          <h3 class="font-title text-title-lg text-light-on-surface">Horarios de noche</h3>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+            Dom – Jue: 20:00 – 23:00<br>
+            Vie – Sáb: 20:00 – 23:30
+          </p>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">call</span>
+          <h3 class="font-title text-title-lg text-light-on-surface">Contacto directo</h3>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+            Tel: 972 126 404<br>
+            Móvil: 686 053 339<br>
+            IG: @soldenitsm
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-xl">
+    <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-headline text-title-md text-light-on-surface">Pizzería Sol de Nit · La Selva de Mar</span>
+      <span class="font-body text-body-sm text-light-on-surface-variant">Pizzas artesanales de masa fina · Costa Brava</span>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      es: {
+        navMenu: "La Carta",
+        navTerrace: "Terraza",
+        navLocation: "Horarios y ubicación",
+        ctaReserve: "Reservar mesa",
+        ctaTakeaway: "Pedir para recoger",
+        ctaMenu: "Ver la carta",
+        heroBadge: "Abierto esta noche · 20:00 – 23:30",
+        heroTitle: "Pizzas de masa fina bajo la noche del Empordà",
+        heroSubtitle: "En el corazón de La Selva de Mar, preparamos cada pizza al momento con masa de fermentación lenta, producto de proximidad y una terraza tranquila para cenar sin prisas.",
+        menuTitle: "Nuestra carta",
+        menuSubtitle: "Masa fina y crujiente elaborada cada día, tomate San Marzano, mozzarella fior di latte y sabores del Empordà.",
+        tabClassics: "Clásicas",
+        tabSpecials: "Especiales de la casa",
+        tabDesserts: "Postres y vinos",
+        terraceTitle: "Una terraza tranquila a dos minutos del mar",
+        terraceBody: "Escondidos entre las calles de piedra de La Selva de Mar, lejos del ruido del paseo, encendemos el horno cada tarde para recibirte en nuestra terraza o en el comedor interior.",
+        bookingTitle: "Reserva tu mesa o pide para llevar",
+        bookingSubtitle: "En verano te recomendamos reservar con antelación para asegurar sitio en la terraza.",
+        tabBookTable: "Reservar mesa",
+        tabTakeaway: "Pedir para recoger",
+        btnConfirmBooking: "Confirmar reserva"
+      },
+      ca: {
+        navMenu: "La Carta",
+        navTerrace: "Terrassa",
+        navLocation: "Horaris i ubicació",
+        ctaReserve: "Reservar taula",
+        ctaTakeaway: "Demanar per emportar",
+        ctaMenu: "Veure la carta",
+        heroBadge: "Obert aquesta nit · 20:00 – 23:30",
+        heroTitle: "Pizzes de massa fina sota la nit de l'Empordà",
+        heroSubtitle: "Al cor de la Selva de Mar, preparem cada pizza al moment amb massa de fermentació lenta, producte de proximitat i una terrassa tranquil·la per sopar sense presses.",
+        menuTitle: "La nostra carta",
+        menuSubtitle: "Massa fina i cruixent elaborada cada dia, tomàquet San Marzano, mozzarella fior di latte i sabors de l'Empordà.",
+        tabClassics: "Clàssiques",
+        tabSpecials: "Especials de la casa",
+        tabDesserts: "Postres i vins",
+        terraceTitle: "Una terrassa tranquil·la a dos minuts del mar",
+        terraceBody: "Amagats entre els carrers de pedra de la Selva de Mar, lluny del soroll del passeig, encenem el forn cada tarda per rebre't a la nostra terrassa o al menjador interior.",
+        bookingTitle: "Reserva taula o demana per emportar",
+        bookingSubtitle: "A l'estiu et recomanem reservar amb antelació per assegurar lloc a la terrassa.",
+        tabBookTable: "Reservar taula",
+        tabTakeaway: "Per recollir",
+        btnConfirmBooking: "Confirmar reserva"
+      },
+      fr: {
+        navMenu: "La Carte",
+        navTerrace: "Terrasse",
+        navLocation: "Horaires et accès",
+        ctaReserve: "Réserver une table",
+        ctaTakeaway: "À emporter",
+        ctaMenu: "Voir la carte",
+        heroBadge: "Ouvert ce soir · 20:00 – 23:30",
+        heroTitle: "Pizzas à pâte fine sous les nuits de l'Empordà",
+        heroSubtitle: "Au cœur de La Selva de Mar, chaque pizza est préparée à la minute avec une pâte à fermentation lente, des produits locaux et une terrasse paisible.",
+        menuTitle: "Notre carte",
+        menuSubtitle: "Pâte fine et croustillante préparée chaque jour, tomates San Marzano, mozzarella fior di latte et saveurs de l'Empordà.",
+        tabClassics: "Classiques",
+        tabSpecials: "Spécialités maison",
+        tabDesserts: "Desserts et vins",
+        terraceTitle: "Une terrasse paisible à deux minutes de la mer",
+        terraceBody: "Nichés dans les ruelles en pierre de La Selva de Mar, loin de l'agitation du bord de mer, nous allumons le four chaque soir pour vous accueillir.",
+        bookingTitle: "Réservez votre table ou commandez à emporter",
+        bookingSubtitle: "En été, nous vous conseillons de réserver à l'avance pour profiter de la terrasse.",
+        tabBookTable: "Réserver",
+        tabTakeaway: "À emporter",
+        btnConfirmBooking: "Confirmer la réservation"
+      },
+      en: {
+        navMenu: "Menu",
+        navTerrace: "Terrace",
+        navLocation: "Hours & Location",
+        ctaReserve: "Book a table",
+        ctaTakeaway: "Order takeaway",
+        ctaMenu: "View menu",
+        heroBadge: "Open tonight · 20:00 – 23:30",
+        heroTitle: "Thin-crust artisan pizza under the Empordà night sky",
+        heroSubtitle: "In the heart of La Selva de Mar, every pizza is baked to order with slow-fermented dough, local ingredients, and a quiet village terrace.",
+        menuTitle: "Our menu",
+        menuSubtitle: "Crisp thin-crust dough made fresh daily, San Marzano tomatoes, fior di latte mozzarella, and Empordà flavors.",
+        tabClassics: "Classics",
+        tabSpecials: "House Specials",
+        tabDesserts: "Desserts & Wine",
+        terraceTitle: "A quiet stone terrace two minutes from the sea",
+        terraceBody: "Tucked away in the stone streets of La Selva de Mar, away from the busy promenade, we fire up the oven every evening for terrace or indoor dining.",
+        bookingTitle: "Book a table or order for pickup",
+        bookingSubtitle: "During summer evenings we recommend booking ahead to save a spot on the terrace.",
+        tabBookTable: "Book a table",
+        tabTakeaway: "Pickup order",
+        btnConfirmBooking: "Confirm booking"
+      }
+    };
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.remove('bg-light-primary', 'text-light-on-primary');
+          b.classList.add('text-light-on-surface-variant');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        btn.classList.remove('text-light-on-surface-variant');
+        btn.setAttribute('aria-pressed', 'true');
+        const dict = i18n[lang];
+        if (dict) {
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+          });
+        }
+      });
+    });
+
+    function switchMenuTab(tabId) {
+      document.querySelectorAll('.menu-tab').forEach(tab => {
+        const isSelected = tab.id === 'tab-' + tabId;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected) {
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          tab.classList.remove('text-light-on-surface-variant');
+        } else {
+          tab.classList.remove('bg-light-primary', 'text-light-on-primary');
+          tab.classList.add('text-light-on-surface-variant');
+        }
+      });
+      document.querySelectorAll('.menu-panel').forEach(panel => {
+        panel.hidden = panel.id !== 'panel-' + tabId;
+      });
+    }
+
+    function selectBookingTab(tabId) {
+      document.querySelectorAll('.booking-tab').forEach(tab => {
+        const isSelected = tab.id === 'tab-' + tabId;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected) {
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          tab.classList.remove('text-light-on-surface-variant');
+        } else {
+          tab.classList.remove('bg-light-primary', 'text-light-on-primary');
+          tab.classList.add('text-light-on-surface-variant');
+        }
+      });
+      document.querySelectorAll('.booking-panel').forEach(panel => {
+        panel.hidden = panel.id !== 'panel-' + tabId;
+      });
+    }
+
+    function handleBookingSubmit(e, confirmId) {
+      e.preventDefault();
+      document.getElementById(confirmId).hidden = false;
+    }
+  </script>
+
+
+</body></html>

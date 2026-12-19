@@ -3,7 +3,11 @@
   "rewrites": [
     {
       "source": "/",
+      "has": [{ "type": "header", "key": "User-Agent", "value": ".*Mobile.*" }],
       "destination": "/índex.html"
-    }
+    },
+    { "source": "/", "destination": "/índex-web.html" },
+    { "source": "/m", "destination": "/índex.html" },
+    { "source": "/w", "destination": "/índex-web.html" }
   ]
 }
