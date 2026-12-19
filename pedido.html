@@ -41,13 +41,9 @@ main{max-width:1180px;margin:auto;padding:54px clamp(18px,5vw,64px) 140px}
 <div class="rule"></div>
 <section aria-labelledby="menuTitle">
 <div class="menu-head"><h2 id="menuTitle">La carta</h2><span>01 — SELECCIONA</span></div>
-<div class="tabs" role="tablist" aria-label="Categorías de la carta">
-<button class="tab" role="tab" aria-selected="true" data-category="clasicas">Clásicas</button>
-<button class="tab" role="tab" aria-selected="false" data-category="especiales">Especiales</button>
-<button class="tab" role="tab" aria-selected="false" data-category="postres">Postres</button>
-</div>
+<div class="tabs" id="categoryTabs" role="tablist" aria-label="Categorías de la carta"></div>
 <div class="products" id="products" aria-live="polite"></div>
-<div class="notice">PROTOTIPO VISUAL · La carta y los precios proceden del contenido actual de la web y están pendientes de validación. Este entorno no envía pedidos reales.</div>
+<div class="notice">CARTA CONECTADA AL CATÁLOGO CENTRAL · Los pedidos online todavía no están activados.</div>
 </section>
 </main>
 <div class="sticky-cart">
@@ -65,55 +61,109 @@ main{max-width:1180px;margin:auto;padding:54px clamp(18px,5vw,64px) 140px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const menu={
- clasicas:[
-  {id:"margherita",name:"Margherita",price:11.5,description:"Tomate San Marzano, mozzarella fior di latte, albahaca fresca y aceite del Empordà."},
-  {id:"prosciutto",name:"Prosciutto e Funghi",price:13,description:"Tomate, mozzarella, jamón cocido italiano, champiñones frescos y orégano."},
-  {id:"diavola",name:"Diavola",price:13.5,description:"Tomate San Marzano, mozzarella, salami picante calabrés y guindilla."},
-  {id:"quattro",name:"Quattro Formaggi",price:14,description:"Base blanca con mozzarella, gorgonzola dulce, provolone y parmesano curado."}
- ],
- especiales:[
-  {id:"sol",name:"Sol de Nit",price:14.5,description:"Tomate San Marzano, mozzarella, anchoas de l'Escala, alcaparras y orégano fresco."},
-  {id:"tramuntana",name:"Tramuntana",price:15,description:"Mozzarella, queso de cabra, sobrasada artesanal, miel de romero y nueces."},
-  {id:"burrata",name:"Burrata & Tartufo",price:16,description:"Crema de trufa negra, mozzarella, burrata fresca entera y rúcula."}
- ],
- postres:[
-  {id:"tiramisu",name:"Tiramisú de la casa",price:6.5,description:"Mascarpone italiano, café espresso y cacao amargo."}
- ]
-};
-const cart=new Map();let category="clasicas";
-const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(n);
+const cart=new Map();
+let categories=[];
+let catalogProducts=[];
+let activeCategoryId=null;
+let loading=true;
+const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(Number(n)||0);
 const products=document.getElementById("products");
-function renderProducts(){
- document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.category===category)));
- products.innerHTML=menu[category].map(p=>'<article class="product"><div class="product-top"><h3>'+p.name+'</h3><span class="price">'+money(p.price)+'</span></div><p>'+p.description+'</p><div class="product-bottom"><span class="tag">HORNO · MASA FINA</span><button class="add" data-add="'+p.id+'" aria-label="Añadir '+p.name+'">+</button></div></article>').join("");
+const tabs=document.getElementById("categoryTabs");
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
-function allProducts(){return Object.values(menu).flat()}
+function renderTabs(){
+ tabs.innerHTML=categories.map(c=>'<button class="tab" role="tab" aria-selected="'+String(c.id===activeCategoryId)+'" data-category="'+escapeHtml(c.id)+'">'+escapeHtml(c.name)+'</button>').join("");
+}
+function productsForCategory(){
+ return catalogProducts.filter(p=>p.category_id===activeCategoryId);
+}
+function renderProducts(){
+ renderTabs();
+ if(loading){products.innerHTML='<p class="empty">Cargando la carta…</p>';return;}
+ if(!categories.length||!catalogProducts.length){
+  products.innerHTML='<p class="empty">La carta online todavía no está publicada. Vuelve a consultarla más adelante.</p>';
+  return;
+ }
+ const list=productsForCategory();
+ products.innerHTML=list.length?list.map(p=>'<article class="product"><div class="product-top"><h3>'+escapeHtml(p.name)+'</h3><span class="price">'+money(p.price)+'</span></div><p>'+escapeHtml(p.description||"")+'</p><div class="product-bottom"><span class="tag">HORNO · MASA FINA</span><button class="add" data-add="'+escapeHtml(p.id)+'" aria-label="Añadir '+escapeHtml(p.name)+'">+</button></div></article>').join(""):'<p class="empty">No hay productos disponibles en esta categoría.</p>';
+}
+function findProduct(id){return catalogProducts.find(p=>p.id===id);}
 function updateCart(){
- const entries=[...cart.entries()].filter(([,q])=>q>0);
+ const entries=[...cart.entries()].filter(([id,q])=>q>0&&findProduct(id));
  const count=entries.reduce((s,[,q])=>s+q,0);
- const total=entries.reduce((s,[id,q])=>s+allProducts().find(p=>p.id===id).price*q,0);
+ const total=entries.reduce((s,[id,q])=>s+Number(findProduct(id).price)*q,0);
  document.getElementById("topCount").textContent=count;
  document.getElementById("bottomCount").textContent=count+" ARTÍCULO"+(count===1?"":"S");
  document.getElementById("bottomTotal").textContent=money(total);
  document.getElementById("drawerTotal").textContent=money(total);
  document.getElementById("continue").disabled=count===0;
- document.getElementById("cartLines").innerHTML=entries.length?entries.map(([id,q])=>{const p=allProducts().find(x=>x.id===id);return '<div class="line-item"><div><strong>'+p.name+'</strong><small>'+money(p.price)+' · '+money(p.price*q)+'</small></div><div class="qty"><button data-qty="'+id+'" data-delta="-1" aria-label="Quitar una unidad">−</button><span>'+q+'</span><button data-qty="'+id+'" data-delta="1" aria-label="Añadir una unidad">+</button></div></div>'}).join(""):'<p class="empty">Tu pedido está vacío. Añade alguna pizza para empezar.</p>';
+ document.getElementById("cartLines").innerHTML=entries.length?entries.map(([id,q])=>{
+  const p=findProduct(id);
+  return '<div class="line-item"><div><strong>'+escapeHtml(p.name)+'</strong><small>'+money(p.price)+' · '+money(Number(p.price)*q)+'</small></div><div class="qty"><button data-qty="'+escapeHtml(id)+'" data-delta="-1" aria-label="Quitar una unidad">−</button><span>'+q+'</span><button data-qty="'+escapeHtml(id)+'" data-delta="1" aria-label="Añadir una unidad">+</button></div></div>';
+ }).join(""):'<p class="empty">Tu pedido está vacío. Añade alguna pizza para empezar.</p>';
 }
-function toast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1700)}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;renderProducts()}));
-products.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=b.dataset.add;cart.set(id,(cart.get(id)||0)+1);updateCart();toast("Añadido a tu pedido")});
-document.getElementById("cartLines").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const id=b.dataset.qty,next=(cart.get(id)||0)+Number(b.dataset.delta);if(next<=0)cart.delete(id);else cart.set(id,next);updateCart()});
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),1700);
+}
+tabs.addEventListener("click",event=>{
+ const button=event.target.closest("[data-category]");
+ if(!button)return;
+ activeCategoryId=button.dataset.category;
+ renderProducts();
+});
+products.addEventListener("click",event=>{
+ const button=event.target.closest("[data-add]");
+ if(!button)return;
+ const id=button.dataset.add;
+ if(!findProduct(id))return;
+ cart.set(id,(cart.get(id)||0)+1);
+ updateCart();
+ toast("Añadido a tu pedido");
+});
+document.getElementById("cartLines").addEventListener("click",event=>{
+ const button=event.target.closest("[data-qty]");
+ if(!button)return;
+ const id=button.dataset.qty;
+ const next=(cart.get(id)||0)+Number(button.dataset.delta);
+ if(next<=0)cart.delete(id);else cart.set(id,next);
+ updateCart();
+});
 const backdrop=document.getElementById("backdrop");
-function openCart(){backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false")}
-function closeCart(){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true")}
+function openCart(){backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false");}
+function closeCart(){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true");}
 document.getElementById("openCart").addEventListener("click",openCart);
 document.getElementById("continue").addEventListener("click",openCart);
 document.getElementById("closeCart").addEventListener("click",closeCart);
-backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeCart()});
-document.getElementById("demoCheckout").addEventListener("click",()=>toast("El envío de pedidos se activará al conectar el backend."));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
-renderProducts();updateCart();
+backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeCart();});
+document.getElementById("demoCheckout").addEventListener("click",()=>toast("Los pedidos online todavía no están activados."));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCart();});
+async function loadCatalog(){
+ try{
+  const response=await fetch("/api/catalogo",{cache:"no-store",headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  categories=Array.isArray(data.categories)?data.categories:[];
+  catalogProducts=Array.isArray(data.products)?data.products:[];
+  activeCategoryId=categories[0]?.id||null;
+ }catch(error){
+  categories=[];
+  catalogProducts=[];
+  tabs.innerHTML="";
+  products.innerHTML='<p class="empty">No hemos podido cargar la carta. Inténtalo de nuevo más tarde.</p>';
+  console.error("Error cargando el catálogo de Sol de Nit:",error);
+ }finally{
+  loading=false;
+  renderProducts();
+  updateCart();
+ }
+}
+renderProducts();
+updateCart();
+loadCatalog();
 </script>
 </body>
 </html>
