@@ -223,118 +223,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- Menu / La Carta -->
+    <!-- Menu / La Carta: catálogo central de Supabase -->
     <section id="carta" class="bg-light-surface-container-low border-y border-light-outline-variant px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
         <h2 data-i18n="menuTitle" class="font-headline text-headline-lg-mobile text-light-on-surface">Nuestra carta</h2>
-        <p data-i18n="menuSubtitle" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
-          Masa fina elaborada cada día y sabores del Empordà.
-        </p>
+        <p data-i18n="menuSubtitle" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Masa fina elaborada cada día y sabores del Empordà.</p>
       </div>
-
-      <!-- COMPONENT: tabs-horizontal -->
-      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
-        <div role="tablist" aria-label="Categorías de la carta" class="inline-flex items-center gap-1 p-1 rounded-full bg-light-surface-container border border-light-outline-variant w-full justify-between">
-          <button role="tab" id="tab-clasicas" aria-selected="true" aria-controls="panel-clasicas" tabindex="0" onclick="switchMenuTab(&#39;clasicas&#39;)" class="menu-tab flex-1 px-3 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm text-center">
-            <span data-i18n="tabClassics" data-design-text-token="label-sm">Clásicas</span>
-          </button>
-          <button role="tab" id="tab-especiales" aria-selected="false" aria-controls="panel-especiales" tabindex="-1" onclick="switchMenuTab(&#39;especiales&#39;)" class="menu-tab flex-1 px-3 py-2 rounded-full text-light-on-surface-variant font-label text-label-sm text-center">
-            <span data-i18n="tabSpecials" data-design-text-token="label-sm">Especiales</span>
-          </button>
-          <button role="tab" id="tab-postres" aria-selected="false" aria-controls="panel-postres" tabindex="-1" onclick="switchMenuTab(&#39;postres&#39;)" class="menu-tab flex-1 px-3 py-2 rounded-full text-light-on-surface-variant font-label text-label-sm text-center">
-            <span data-i18n="tabDesserts" data-design-text-token="label-sm">Postres</span>
-          </button>
-        </div>
-
-        <!-- Panel Clásicas -->
-        <div role="tabpanel" id="panel-clasicas" aria-labelledby="tab-clasicas" tabindex="0" class="menu-panel flex flex-col gap-gutter-md">
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Margherita</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">11,50 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tomate San Marzano, mozzarella fior di latte, albahaca fresca y aceite del Empordà.</p>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Prosciutto e Funghi</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">13,00 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tomate, mozzarella, jamón cocido italiano, champiñones frescos y orégano.</p>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Diavola</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">13,50 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tomate San Marzano, mozzarella, salami picante calabrés y guindilla.</p>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quattro Formaggi</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">14,00 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Base blanca con mozzarella, gorgonzola dulce, provolone y parmesano curado.</p>
-          </article>
-        </div>
-
-        <!-- Panel Especiales -->
-        <div role="tabpanel" id="panel-especiales" aria-labelledby="tab-especiales" tabindex="0" hidden class="menu-panel flex flex-col gap-gutter-md">
-          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAOBopM3OEOA_lGFPtoMwkL4vFhxK5aaoeG3XiuVYPuB0UP4l2k09tOa1GmYmaEAOMTyg06JEDQl-U3ngvqMZZ34CHF168iIe-kP6FZ4zqfOTx-twEeYW-7BNij6HP8NIN4bXzjhHg1SQp9G6eLTnJ5k5NRn7wgvS2BbNMIpfdizcnnW663iVWyojyKYF4CjPkCfp5QomhBtduTkUe_IQmzZUZ3NUU_Hha_-DYcVXqX4E8CrQtzKc4va2pGZglWas" alt="Pizza Sol de Nit con anchoas de l&#39;Escala" class="w-full h-44 object-cover" data-stitch-original-src="2e1fb6616a486979===../../images/pizza_anchovies_special.jpg">
-          </div>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sol de Nit</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">14,50 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tomate San Marzano, mozzarella, anchoas de l&#39;Escala, alcaparras y orégano fresco.</p>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tramuntana</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">15,00 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mozzarella, queso de cabra, sobrasada artesanal, miel de romero y nueces.</p>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Burrata &amp; Tartufo</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">16,00 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Crema de trufa negra, mozzarella, burrata fresca entera y rúcula.</p>
-          </article>
-        </div>
-
-        <!-- Panel Postres -->
-        <div role="tabpanel" id="panel-postres" aria-labelledby="tab-postres" tabindex="0" hidden class="menu-panel flex flex-col gap-gutter-md">
-          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtUlR4j7uFnUhekL8u52lirk9Dlndf_o-e5qHH_x6KaUQYis-SXaRshzADaIZDXtboEwXOZm8RH6SE0wWSaI58r9JOh97sLEbQEGKnCRGgMATnB3TDH7OqUjDs-c5GpnLyYvKbCkGEZZBvc9RH_W8WH5OPG-58M9cpN6engxvNW_W3xQqrt4dPxj1BmtBgZvK-66mXX_Rm7LaqypSy_Uh9NIUygNPn4g9hWvHkUvIMgYeBxpzOF6tD_no" alt="Tiramisú casero" class="w-full h-44 object-cover" data-stitch-original-src="cb1c936aa32398a7===../../images/tiramisu_dessert.jpg">
-          </div>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tiramisú de la casa</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">6,50 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mascarpone italiano, café espresso y cacao amargo.</p>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <header class="flex items-start justify-between gap-gutter-sm">
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Vino D.O. Empordà</h3>
-              <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">4,50 €</span>
-            </header>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Copa o botella de bodegas locales (tinto, blanco o rosado).</p>
-          </article>
-        </div>
+      <div id="live-menu-tabs" role="tablist" aria-label="Categorías de la carta" class="flex flex-wrap gap-2"></div>
+      <div id="live-menu-products" class="flex flex-col gap-gutter-md" aria-live="polite">
+        <p class="font-body text-body-sm text-light-on-surface-variant">Cargando la carta…</p>
       </div>
+      <p id="live-menu-status" class="font-mono text-mono-sm text-light-on-surface-variant"></p>
     </section>
 
     <!-- Terrace Story -->
@@ -601,4 +500,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-</body></html>
+  <script src="/menu-live.js" defer></script>\n</body></html>
