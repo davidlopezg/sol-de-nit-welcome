@@ -4,6 +4,10 @@
     {
       "source": "/",
       "destination": "/índex.html"
+    },
+    {
+      "source": "/api/catalogo",
+      "destination": "https://soldenit-web-admin-git-feat-carta-7c4039-davidlopezgs-projects.vercel.app/api/web-soldenit/catalogo"
     }
   ]
 }
