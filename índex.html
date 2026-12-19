@@ -216,7 +216,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
           <span data-i18n="ctaReserve" data-design-text-token="label-lg">Reservar</span>
         </a>
-        <a href="#reservas" onclick="selectBookingTab(&#39;llevar&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">
+        <a href="/pedido.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
           <span data-i18n="ctaTakeaway" data-design-text-token="label-lg">Para llevar</span>
         </a>
@@ -410,6 +410,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div role="tabpanel" id="panel-llevar" aria-labelledby="tab-llevar" tabindex="0" hidden class="booking-panel p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <a href="/pedido.html" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span><span>Hacer pedido online</span></a>
           <a href="tel:972126404" class="w-full py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg inline-flex items-center justify-center gap-2">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
             <span class="font-mono">Llamar al 972 126 404</span>
