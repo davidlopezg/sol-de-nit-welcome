@@ -2,7 +2,32 @@
 
 Web estática publicada en Vercel: https://sol-de-nit-welcome.vercel.app
 
-## Qué es hoy
+> [!WARNING]
+> **Este README describe la versión anterior** (la *carta técnica impresa*). La versión
+> actual es otro diseño, mucho más simple. Ver [Estado actual](#estado-actual) para lo
+> vigente; lo que sigue se conserva como especificación de la versión anterior.
+
+## Estado actual
+
+- **Fuente única**: `índex.html` (en la raíz, **con tilde en la `í`**). Un solo fichero,
+  sin build. Vercel lo sirve gracias al rewrite de `vercel.json` (ver [Vercel](#vercel)).
+- **Diseño**: rediseño móvil a una columna, Tailwind por CDN (`cdn.tailwindcss.com`),
+  tipografías por `fonts.googleapis.com`.
+- **Idiomas**: **solo español**. No hay selector CAT/ES/FR/EN.
+- **Secciones**: hero, "Nuestra carta" (con precios), terraza, "Reserva o pide para
+  llevar", pie.
+- **Pendiente o roto en la versión actual**:
+  - **Las 4 imágenes no cargan**: apuntan a `lh3.googleusercontent.com` (URLs privadas de
+    Google Photos) que redirigen a la **página de login de Google** (~900 KB de HTML por
+    imagen). Hay que bajar los originales al repositorio.
+  - **Sin textos legales** (aviso legal, privacidad, cookies) ni aviso de cookies: la
+    versión anterior sí los tenía y eran intocables.
+  - **Sin JSON-LD ni `og:image`** (no hay `src/og.png`).
+  - `src/fonts/` (Bodoni Moda + IBM Plex Mono, OFL) está en el repositorio pero **no se
+    usa**: la página pide las tipografías a Google Fonts.
+  - `scripts/qa.mjs` se eliminó: **no hay QA local**.
+
+## Qué es hoy (versión anterior)
 
 La web se rehizo como **una carta técnica impresa** sobre la pizza romana: papel,
 tinta, filetes de 1 px, notas al margen en monoespaciada y una **lámina dibujada a
@@ -17,9 +42,9 @@ idénticos** (el QA lo comprueba contra `main`).
 Hojas (cada una es una "página" del impreso, con su folio): la massa, **la carta** (con
 precios), la nit, la terrassa, **reservas** y dónde estamos.
 
-- Fuente completa de la web: `src/index.html` (un solo fichero, sin build ni dependencias).
+- Fuente completa de la web: `src/index.html` — *ya no existe; ahora es `índex.html`*.
 - Skill de diseño: `.claude/skills/motionsites-web-builder/`.
-- QA local: `scripts/qa.mjs` (Chromium por CDP, sin dependencias).
+- QA local: `scripts/qa.mjs` — *ya no existe*.
 - Tipografías auto-alojadas: `src/fonts/` (Bodoni Moda + IBM Plex Mono, OFL).
 
 ## Idiomas
@@ -48,12 +73,14 @@ automáticamente un documento legal es un riesgo, no un ahorro.
 | Tipografía | Bodoni Moda variable (`opsz` 96 en display, 11 en texto) + IBM Plex Mono 400/500 |
 | Rejilla | 12 columnas, 1180 px, gutter 24 px, notas al margen y folios `01/07` |
 
-**Prohibido** (lo vigila `scripts/qa.mjs`, linter anti-IA): `linear-gradient`,
+**Prohibido** (lo vigilaba `scripts/qa.mjs`, linter anti-IA, ya eliminado): `linear-gradient`,
 `radial-gradient`, `backdrop-filter`, `blur()`, `box-shadow`, píldoras
 (`border-radius: 99px`), animaciones `infinite`, `transform: scale` en hover, emojis
 y textos de relleno. Si hay una razón para romper una regla, se documenta aquí.
 
-## Verificación
+## Verificación (versión anterior)
+
+> El script `scripts/qa.mjs` ya no está en el repositorio: estos comandos no funcionan.
 
 ```bash
 pkg install chromium -y          # navegador para el QA (en Termux, sin repo x11 no arranca)
@@ -87,7 +114,7 @@ el cliente). Queda pendiente:
    dice que el web no recoge datos. Un formulario real exigiría backend **y** actualizar
    el texto de privacidad.
 
-## Desarrollo
+## Desarrollo (versión anterior)
 
 - `src/index.html` — página completa: `<head>` con SEO/OG/JSON-LD, hero, siete hojas
   (`massa`, `carta`, `nit`, `terraza`, `reservas`, `sede`), colofón, diàlegs legales,
@@ -95,9 +122,8 @@ el cliente). Queda pendiente:
 - `src/fonts/` — woff2 subconjunto `latin` de Bodoni Moda e IBM Plex Mono, con sus
   licencias OFL (`OFL-*.txt`). Se auto-alojan para no llamar a terceros: la web no
   activa cookies ni analítica y no debe enviar peticiones a terceros.
-- `scripts/qa.mjs` — QA + capturas (sustituye a `scripts/shoot.py` del skill, que exige
-  Playwright y aquí no hay Chrome de escritorio).
-- `.gitignore` — ignora `shots/`.
+- `scripts/qa.mjs` — QA + capturas (ya no está en el repositorio).
+- `.gitignore` — ignora `shots/`, `*.log` y `.vercel`.
 
 ## MotionSites
 
@@ -112,9 +138,27 @@ consultar `.claude/skills/motionsites-web-builder/LICENSE`.
 
 ## Vercel
 
-El proyecto de Vercel existente debe conectarse manualmente a este repositorio desde
-**Settings → Git**. No crear un segundo proyecto. Una vez conectado, verificar que
-`main` sea la Production Branch y conservar la configuración de build que sirve
-`src/index.html` (la producción sirve ese fichero: el sha256 de la URL coincide con el
-del repositorio). No hace falta un `index.html` en la raíz: duplicaría la fuente y
-podría desincronizarse.
+Proyecto `davidlopezgs-projects/sol-de-nit-welcome` (id `prj_KCdPp2fYV7w1UvwqxcYUiQ7XCONy`).
+
+- **Preset**: `Other`, Root Directory `.`, Output Directory `.` (no hay `public/`), sin
+  build command ni `package.json`: Vercel sirve el repositorio tal cual.
+- **Git**: conectado a `davidlopezg/sol-de-nit-welcome`, Production Branch `main`.
+  Cada push a `main` despliega a producción automáticamente.
+- **Punto de entrada**: Vercel solo sirve `index.html` como índice de directorio. Como la
+  fuente se llama `índex.html` (con tilde), la raíz devolvía **404** hasta que se añadió
+  `vercel.json`:
+
+  ```json
+  {
+    "rewrites": [{ "source": "/", "destination": "/índex.html" }]
+  }
+  ```
+
+  Así la fuente sigue siendo una sola (sin `index.html` duplicado en la raíz) y la web
+  responde en `https://sol-de-nit-welcome.vercel.app/`.
+- **Comprobar un despliegue**:
+  ```bash
+  vercel ls sol-de-nit-welcome
+  vercel inspect <deployment-url>
+  curl -sS https://sol-de-nit-welcome.vercel.app/ | sha256sum   # debe coincidir con el repo
+  ```
