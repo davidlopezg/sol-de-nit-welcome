@@ -13,7 +13,13 @@ Web estática publicada en Vercel: https://sol-de-nit-welcome.vercel.app
   sin build. Vercel lo sirve gracias al rewrite de `vercel.json` (ver [Vercel](#vercel)).
 - **Diseño**: rediseño móvil a una columna, Tailwind por CDN (`cdn.tailwindcss.com`),
   tipografías por `fonts.googleapis.com`.
-- **Idiomas**: **solo español**. No hay selector CAT/ES/FR/EN.
+- **Idiomas**: selector CAT / ES / FR / EN en la cabecera, con diccionario i18n completo
+  (18 claves para los cuatro idiomas). Aviso: al cambiar de idioma **no se actualiza
+  `document.lang`**, que se queda en `es`.
+- **Tipografía**: titulares en **Playfair Display** (didone moderno, trazo firme y
+  x-alta grande, legible a 34-44 px), cuerpo en **Bodoni Moda** con su corte de texto
+  (`opsz 11`) y etiquetas/precios en **IBM Plex Mono**. Antes los titulares usaban
+  Bodoni Moda en `opsz 96`, cuyo filete fino no llega a dibujarse a 34 px.
 - **Secciones**: hero, "Nuestra carta" (con precios), terraza, "Reserva o pide para
   llevar", pie.
 - **Pendiente o roto en la versión actual**:

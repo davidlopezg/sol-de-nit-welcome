@@ -97,9 +97,9 @@ globalThis.tailwind.config = {
         'page-margin': '20px',
       },
       fontFamily: {
-        'display': ['"Bodoni Moda"', 'sans-serif'],
-        'headline': ['"Bodoni Moda"', 'sans-serif'],
-        'title': ['"Bodoni Moda"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'serif'],
+        'headline': ['"Playfair Display"', 'serif'],
+        'title': ['"Playfair Display"', 'serif'],
         'body': ['"Bodoni Moda"', 'sans-serif'],
         'label': ['"IBM Plex Mono"', 'sans-serif'],
         'mono': ['"IBM Plex Mono"', 'monospace'],
@@ -141,6 +141,7 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
@@ -148,9 +149,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
-    .font-display, .font-headline, .font-title {
-      font-variation-settings: 'opsz' 96;
-    }
+    /* Titulares en Playfair Display: no tiene eje optical-size, asi que aqui no aplica.
+       El cuerpo sigue en Bodoni Moda, que si lo tiene, con el corte de texto (opsz 11). */
     .font-body {
       font-variation-settings: 'opsz' 11;
     }
