@@ -66,7 +66,8 @@ let categories=[];
 let catalogProducts=[];
 let activeCategoryId=null;
 let loading=true;
-const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(Number(n)||0);\nconst FALLBACK_IMAGE="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000&auto=format&fit=crop&q=82";\nfunction productImage(product){\n const candidate=product.image_url||product.image||product.photo_url||product.photo;\n if(!candidate)return FALLBACK_IMAGE;\n try{const url=new URL(candidate,window.location.origin);return ["https:","http:"].includes(url.protocol)?url.href:FALLBACK_IMAGE;}catch{return FALLBACK_IMAGE;}\n}
+const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+const FALLBACK_IMAGE="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000&auto=format&fit=crop&q=82";\nfunction productImage(product){\n const candidate=product.image_url||product.image||product.photo_url||product.photo;\n if(!candidate)return FALLBACK_IMAGE;\n try{const url=new URL(candidate,window.location.origin);return ["https:","http:"].includes(url.protocol)?url.href:FALLBACK_IMAGE;}catch{return FALLBACK_IMAGE;}\n}
 const products=document.getElementById("products");
 const tabs=document.getElementById("categoryTabs");
 function escapeHtml(value){
