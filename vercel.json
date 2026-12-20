@@ -7,7 +7,11 @@
     },
     {
       "source": "/api/catalogo",
-      "destination": "https://soldenit-web-admin-git-feat-carta-7c4039-davidlopezgs-projects.vercel.app/api/web-soldenit/catalogo"
+      "destination": "https://soldenit-web-admin.vercel.app/api/web-soldenit/catalogo"
+    },
+    {
+      "source": "/api/pedidos",
+      "destination": "https://soldenit-web-admin.vercel.app/api/web-soldenit/pedidos"
     }
   ]
 }
