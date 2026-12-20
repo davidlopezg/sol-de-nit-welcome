@@ -22,7 +22,7 @@ main{max-width:1180px;margin:auto;padding:54px clamp(18px,5vw,64px) 140px}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:var(--surface);border:1px solid var(--line);padding:0 0 16px;display:flex;flex-direction:column;min-height:300px;overflow:hidden;transition:border-color .2s,transform .2s}.product:hover{border-color:#b9ad9b;transform:translateY(-2px)}.product-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}.product-content{padding:16px 18px 0;display:flex;flex-direction:column;flex:1}.product-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.product h3{font:400 20px "Playfair Display",serif;margin:0}.price{font:12px "IBM Plex Mono",monospace;color:var(--blue);white-space:nowrap;padding-top:5px}.product p{font-size:12px;line-height:1.55;color:var(--muted);margin:11px 0 20px;max-width:52ch}.product-bottom{display:flex;justify-content:flex-end;align-items:center;margin-top:auto}.add{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;background:transparent;display:grid;place-items:center;font-size:20px;line-height:1;transition:.2s}.add:hover{background:var(--red);border-color:var(--red);color:white}
 .notice{font:10px/1.5 "IBM Plex Mono",monospace;color:#8a6a39;background:#f5eddd;border:1px solid #e8d9ba;padding:12px 14px;margin:26px 0 0}
 .sticky-cart{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:12px max(18px,calc((100vw - 1050px)/2));background:rgba(251,248,241,.96);border-top:1px solid var(--line);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;gap:20px}.cart-summary{display:flex;align-items:baseline;gap:14px}.cart-count{font:10px "IBM Plex Mono",monospace;color:var(--muted)}.cart-total{font:22px "Playfair Display",serif}.continue{background:var(--red);color:white;border:0;border-radius:99px;padding:14px 23px;font-size:12px;letter-spacing:.04em}.continue:disabled{opacity:.45;cursor:not-allowed}
-.drawer-backdrop{position:fixed;inset:0;background:#17171380;z-index:30;display:none}.drawer-backdrop.open{display:block}.drawer{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--paper);padding:28px;overflow:auto;display:flex;flex-direction:column}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font:400 32px "Playfair Display",serif;margin:0}.close{border:1px solid var(--line);background:transparent;border-radius:50%;width:36px;height:36px;font-size:20px}.cart-lines{padding:10px 0;flex:1}.empty{color:var(--muted);font-size:13px;padding:30px 0}.line-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.line-item strong{font:400 17px "Playfair Display",serif}.line-item small{display:block;color:var(--muted);font:10px "IBM Plex Mono",monospace;margin-top:5px}.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:transparent;border-radius:50%;width:26px;height:26px}.drawer-total{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font:12px "IBM Plex Mono",monospace}.drawer-total strong{font:26px "Playfair Display",serif}.checkout{width:100%;margin-top:20px;border:0;border-radius:99px;background:var(--ink);color:white;padding:15px}.demo{font:10px/1.5 "IBM Plex Mono",monospace;color:var(--muted);margin-top:14px}
+.drawer-backdrop{position:fixed;inset:0;background:#17171380;z-index:30;display:none}.drawer-backdrop.open{display:block}.drawer{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--paper);padding:28px;overflow:auto;display:flex;flex-direction:column}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font:400 32px "Playfair Display",serif;margin:0}.close{border:1px solid var(--line);background:transparent;border-radius:50%;width:36px;height:36px;font-size:20px}.cart-lines{padding:10px 0;flex:1}.empty{color:var(--muted);font-size:13px;padding:30px 0}.line-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.line-item strong{font:400 17px "Playfair Display",serif}.line-item small{display:block;color:var(--muted);font:10px "IBM Plex Mono",monospace;margin-top:5px}.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:transparent;border-radius:50%;width:26px;height:26px}.drawer-total{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font:12px "IBM Plex Mono",monospace}.drawer-total strong{font:26px "Playfair Display",serif}.checkout{width:100%;margin-top:20px;border:0;border-radius:99px;background:var(--ink);color:white;padding:15px}.checkout:disabled{opacity:.55;cursor:wait}.checkout-form{border-top:1px solid var(--line);padding-top:18px;margin-top:18px;display:grid;gap:12px}.checkout-form label{display:grid;gap:6px;font:10px "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.04em}.checkout-form input,.checkout-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:12px;color:var(--ink);font:13px "DM Sans",sans-serif}.checkout-form textarea{min-height:72px;resize:vertical}.checkout-error{display:none;background:#f8e9e5;color:#8f2d1e;padding:11px 13px;font-size:12px;line-height:1.45}.checkout-error.show{display:block}.checkout-success{padding:24px 0;color:var(--ink)}.checkout-success h3{font:400 27px "Playfair Display",serif;margin:0 0 10px}.checkout-success p{font-size:13px;line-height:1.6;color:var(--muted)}.demo{font:10px/1.5 "IBM Plex Mono",monospace;color:var(--muted);margin-top:14px}
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:var(--ink);color:white;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:680px){.product{min-height:0}.product-content{padding:14px 16px 0}.top{height:60px;padding:0 16px}.top-right{gap:12px}.back{display:none}main{padding-top:35px}.intro{grid-template-columns:1fr;margin-bottom:26px}.intro h1{font-size:54px}.pickup-note{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;white-space:normal}.products{grid-template-columns:1fr}.product{min-height:156px;padding:17px}.product h3{font-size:19px}.sticky-cart{padding:10px 16px}.continue{padding:13px 18px}.drawer{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
@@ -43,7 +43,7 @@ main{max-width:1180px;margin:auto;padding:54px clamp(18px,5vw,64px) 140px}
 <div class="menu-head"><h2 id="menuTitle">La carta</h2><span>01 — SELECCIONA</span></div>
 <div class="tabs" id="categoryTabs" role="tablist" aria-label="Categorías de la carta"></div>
 <div class="products" id="products" aria-live="polite"></div>
-<div class="notice">CARTA CONECTADA AL CATÁLOGO CENTRAL · Los pedidos online todavía no están activados.</div>
+<div class="notice" id="orderNotice">CARTA CONECTADA AL CATÁLOGO CENTRAL · Recogida en el local.</div>
 </section>
 </main>
 <div class="sticky-cart">
@@ -55,8 +55,16 @@ main{max-width:1180px;margin:auto;padding:54px clamp(18px,5vw,64px) 140px}
 <div class="drawer-head"><h2 id="drawerTitle">Tu pedido</h2><button class="close" id="closeCart" aria-label="Cerrar">×</button></div>
 <div class="cart-lines" id="cartLines"></div>
 <div class="drawer-total"><span>TOTAL PROVISIONAL</span><strong id="drawerTotal">0,00 €</strong></div>
-<button class="checkout" id="demoCheckout" type="button">Continuar</button>
-<p class="demo">Modo demostración: no se registra ni se transmite ningún pedido.</p>
+<form class="checkout-form" id="checkoutForm">
+<label>Nombre y apellidos<input name="customerName" autocomplete="name" maxlength="100" required placeholder="Tu nombre"></label>
+<label>Teléfono<input name="customerPhone" type="tel" autocomplete="tel" maxlength="30" required placeholder="Para confirmar tu pedido"></label>
+<label>Email (opcional)<input name="customerEmail" type="email" autocomplete="email" maxlength="160" placeholder="tu@email.com"></label>
+<label>Hora de recogida<input name="pickupAt" id="pickupAt" type="datetime-local" step="900" required></label>
+<label>Notas (opcional)<textarea name="notes" maxlength="500" placeholder="Indicaciones para tu pedido"></textarea></label>
+<div class="checkout-error" id="checkoutError" role="alert"></div>
+<button class="checkout" id="submitOrder" type="submit">Enviar pedido</button>
+<p class="demo">Pago en el local al recoger. El pedido se confirma cuando queda registrado.</p>
+</form>
 </aside>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -65,7 +73,7 @@ const cart=new Map();
 let categories=[];
 let catalogProducts=[];
 let activeCategoryId=null;
-let loading=true;
+let loading=true;\nlet acceptingOrders=false;
 const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(Number(n)||0);
 const FALLBACK_IMAGE="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000&auto=format&fit=crop&q=82";
 function productImage(product){
@@ -145,7 +153,62 @@ document.getElementById("openCart").addEventListener("click",openCart);
 document.getElementById("continue").addEventListener("click",openCart);
 document.getElementById("closeCart").addEventListener("click",closeCart);
 backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeCart();});
-document.getElementById("demoCheckout").addEventListener("click",()=>toast("Los pedidos online todavía no están activados."));
+const checkoutForm=document.getElementById("checkoutForm");
+const checkoutError=document.getElementById("checkoutError");
+const submitOrder=document.getElementById("submitOrder");
+function setPickupMinimum(){
+ const input=document.getElementById("pickupAt");
+ const minMinutes=30;
+ const interval=15;
+ const now=new Date();
+ now.setMinutes(now.getMinutes()+minMinutes);
+ now.setSeconds(0,0);
+ const remainder=now.getMinutes()%interval;
+ if(remainder)now.setMinutes(now.getMinutes()+interval-remainder);
+ const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ input.min=local;
+ if(!input.value||input.value<local)input.value=local;
+}
+function showCheckoutError(message){
+ checkoutError.textContent=message;
+ checkoutError.classList.add("show");
+}
+checkoutForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!acceptingOrders){showCheckoutError("Ahora mismo no estamos aceptando pedidos online.");return;}
+ const entries=[...cart.entries()].filter(([id,q])=>q>0&&findProduct(id));
+ if(!entries.length){showCheckoutError("Añade al menos un producto.");return;}
+ const formData=new FormData(checkoutForm);
+ const pickupAt=new Date(String(formData.get("pickupAt")||""));
+ if(!Number.isFinite(pickupAt.getTime())){showCheckoutError("Selecciona una hora de recogida válida.");return;}
+ const payload={
+  customerName:String(formData.get("customerName")||"").trim(),
+  customerPhone:String(formData.get("customerPhone")||"").trim(),
+  customerEmail:String(formData.get("customerEmail")||"").trim(),
+  pickupAt:pickupAt.toISOString(),
+  notes:String(formData.get("notes")||"").trim(),
+  items:entries.map(([productId,quantity])=>({productId,quantity}))
+ };
+ submitOrder.disabled=true;
+ submitOrder.textContent="Enviando…";
+ checkoutError.classList.remove("show");
+ try{
+  const response=await fetch("/api/pedidos",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(payload)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"No se ha podido registrar el pedido. Inténtalo de nuevo.");
+  const number=result.order?.order_number;
+  cart.clear();
+  updateCart();
+  checkoutForm.hidden=true;
+  document.querySelector(".drawer-total").hidden=true;
+  document.getElementById("cartLines").innerHTML='<div class="checkout-success"><h3>Pedido recibido</h3><p>'+(number?'Tu número de pedido es <strong>#'+escapeHtml(number)+'</strong>. ':'')+'Hemos registrado tu pedido correctamente. Te esperamos para recogerlo en Sol de Nit.</p></div>';
+ }catch(error){
+  showCheckoutError(error instanceof Error?error.message:"No se ha podido enviar el pedido.");
+  submitOrder.disabled=false;
+  submitOrder.textContent="Enviar pedido";
+ }
+});
+setPickupMinimum();
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCart();});
 async function loadCatalog(){
  try{
@@ -154,6 +217,9 @@ async function loadCatalog(){
   const data=await response.json();
   categories=Array.isArray(data.categories)?data.categories:[];
   catalogProducts=Array.isArray(data.products)?data.products:[];
+  acceptingOrders=data.pickup?.acceptingOrders===true;
+  document.getElementById("orderNotice").textContent=acceptingOrders?"PEDIDOS ONLINE ACTIVOS · Pago en el local al recoger.":"PEDIDOS ONLINE TEMPORALMENTE CERRADOS.";
+  submitOrder.disabled=!acceptingOrders;
   activeCategoryId=categories[0]?.id||null;
  }catch(error){
   categories=[];
