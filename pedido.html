@@ -217,6 +217,9 @@ async function loadCatalog(){
   const data=await response.json();
   categories=Array.isArray(data.categories)?data.categories:[];
   catalogProducts=Array.isArray(data.products)?data.products:[];
+  acceptingOrders=data.pickup?.acceptingOrders===true;
+  document.getElementById("orderNotice").textContent=acceptingOrders?"PEDIDOS ONLINE ACTIVOS · Pago en el local al recoger.":"PEDIDOS ONLINE TEMPORALMENTE CERRADOS.";
+  submitOrder.disabled=!acceptingOrders;
   activeCategoryId=categories[0]?.id||null;
  }catch(error){
   categories=[];
