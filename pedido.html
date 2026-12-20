@@ -73,7 +73,8 @@ const cart=new Map();
 let categories=[];
 let catalogProducts=[];
 let activeCategoryId=null;
-let loading=true;\nlet acceptingOrders=false;
+let loading=true;
+let acceptingOrders=false;
 const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(Number(n)||0);
 const FALLBACK_IMAGE="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000&auto=format&fit=crop&q=82";
 function productImage(product){
