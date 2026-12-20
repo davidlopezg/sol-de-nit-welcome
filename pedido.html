@@ -135,6 +135,7 @@ products.addEventListener("click",event=>{
  if(!button)return;
  const id=button.dataset.add;
  if(!findProduct(id))return;
+ resetCheckoutForNewOrder();
  cart.set(id,(cart.get(id)||0)+1);
  updateCart();
  toast("Añadido a tu pedido");
@@ -174,6 +175,17 @@ function showCheckoutError(message){
  checkoutError.textContent=message;
  checkoutError.classList.add("show");
 }
+function resetCheckoutForNewOrder(){
+ if(!checkoutForm.hidden)return;
+ checkoutForm.reset();
+ checkoutForm.hidden=false;
+ document.querySelector(".drawer-total").hidden=false;
+ checkoutError.classList.remove("show");
+ checkoutError.textContent="";
+ submitOrder.disabled=!acceptingOrders;
+ submitOrder.textContent="Enviar pedido";
+ setPickupMinimum();
+}
 checkoutForm.addEventListener("submit",async event=>{
  event.preventDefault();
  if(!acceptingOrders){showCheckoutError("Ahora mismo no estamos aceptando pedidos online.");return;}
@@ -202,6 +214,8 @@ checkoutForm.addEventListener("submit",async event=>{
   updateCart();
   checkoutForm.hidden=true;
   document.querySelector(".drawer-total").hidden=true;
+  submitOrder.disabled=true;
+  submitOrder.textContent="Pedido enviado";
   document.getElementById("cartLines").innerHTML='<div class="checkout-success"><h3>Pedido recibido</h3><p>'+(number?'Tu número de pedido es <strong>#'+escapeHtml(number)+'</strong>. ':'')+'Hemos registrado tu pedido correctamente. Te esperamos para recogerlo en Sol de Nit.</p></div>';
  }catch(error){
   showCheckoutError(error instanceof Error?error.message:"No se ha podido enviar el pedido.");
