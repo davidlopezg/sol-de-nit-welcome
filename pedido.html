@@ -211,6 +211,7 @@ checkoutForm.addEventListener("submit",async event=>{
   customerEmail:String(formData.get("customerEmail")||"").trim(),
   pickupAt:pickupAt.toISOString(),
   notes:String(formData.get("notes")||"").trim(),
+  analyticsConsent:(()=>{try{const c=JSON.parse(localStorage.getItem("soldenit_cookie_consent_v1")||"null");return !!c?.analytics&&Number.isFinite(c.updatedAt)&&Date.now()-c.updatedAt<=180*86400000;}catch{return false;}})(),
   items:entries.map(([productId,quantity])=>({productId,quantity}))
  };
  submitOrder.disabled=true;
@@ -221,7 +222,7 @@ checkoutForm.addEventListener("submit",async event=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"No se ha podido registrar el pedido. Inténtalo de nuevo.");
   const number=result.order?.order_number;
-  window.SolDeNitAnalytics?.track("purchase",{transaction_id:number?String(number):undefined,currency:"EUR",value:checkoutValue,items:entries.map(([id,quantity])=>({item_id:String(id),item_name:findProduct(id).name,price:Number(findProduct(id).price),quantity}))});
+  window.SolDeNitAnalytics?.track("purchase",{currency:"EUR",value:checkoutValue,items:entries.map(([id,quantity])=>({item_id:String(id),item_name:findProduct(id).name,price:Number(findProduct(id).price),quantity}))});
   cart.clear();
   updateCart();
   checkoutForm.hidden=true;
@@ -266,5 +267,6 @@ loadCatalog();
 </script>
 <script src="/cookie-consent.js" defer></script>
 <script src="/pwa-install.js" defer></script>
+<footer style="padding:24px 18px;text-align:center;border-top:1px solid #e4ded2;background:#fbf8f1;color:#77766f;font:12px/2 system-ui"><a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/aviso-legal.html">Aviso legal</a> · <button type="button" onclick="window.SolDeNitCookies?.openSettings()" style="border:0;background:none;text-decoration:underline;color:inherit;font:inherit;cursor:pointer">Configurar cookies</button></footer>
 </body>
 </html>
