@@ -48,7 +48,7 @@
     <div class="sdn-actions">
       <button type="button" data-choice="reject">Rechazar opcionales</button>
       <button type="button" data-choice="settings">Configurar</button>
-      <button type="button" class="primary" data-choice="accept">Aceptar analítica</button>
+      <button type="button" class="primary" data-choice="accept">Aceptar</button>
     </div>`;
   document.body.appendChild(banner);
 
