@@ -4,7 +4,7 @@
   <meta name="theme-color" content="#171713">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/sol-de-nit.svg">
-  <title>Pizzería Sol de Nit — Móvil</title>
+  <title>Pizzería Sol de Nit — La Selva de Mar</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="a38b43e1a4a1b023===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -163,6 +163,61 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
   </style>
+
+  <style id="desktop-home-layout">
+    @media (min-width: 768px) {
+      body { min-height: 100vh !important; }
+      body > header > div { max-width: 1280px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 72px); }
+      main#top { max-width: 1280px; margin-inline: auto; padding-bottom: 0; }
+      main#top > section:first-child {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center; column-gap: clamp(28px, 5vw, 72px);
+        padding: clamp(48px, 7vw, 96px) clamp(24px, 5vw, 72px);
+      }
+      main#top > section:first-child > div:first-child { grid-column: 1; grid-row: 1; }
+      main#top > section:first-child > div:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+      main#top > section:first-child > div:nth-child(2) img { height: clamp(340px, 38vw, 500px); }
+      main#top > section:first-child > div:nth-child(3) {
+        grid-column: 1; grid-row: 2; align-self: start;
+        max-width: 520px; width: 100%; gap: 16px;
+      }
+      main#top > section:first-child h1 {
+        font-size: clamp(48px, 5.2vw, 72px); line-height: 1.06;
+        letter-spacing: -.035em; max-width: 12ch;
+      }
+      main#top > section:first-child p { max-width: 48ch; font-size: 19px; line-height: 1.65; }
+      main#top > section:nth-child(2) { padding: 64px clamp(24px, 5vw, 72px); }
+      #live-menu-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      main#top > section#terraza {
+        display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+        align-items: center; column-gap: clamp(32px, 6vw, 88px);
+        padding: 72px clamp(24px, 5vw, 72px);
+      }
+      main#top > section#terraza > div { grid-column: 1; grid-row: 1 / span 2; }
+      main#top > section#terraza > div img { height: clamp(300px, 32vw, 430px); }
+      main#top > section#terraza h2 { font-size: clamp(34px, 3.5vw, 48px); line-height: 1.12; }
+      main#top > section#terraza p { font-size: 18px; line-height: 1.7; }
+      main#top > section#reservas { padding: 64px clamp(24px, 5vw, 72px); }
+      main#top > section#reservas > div:first-child { max-width: 720px; margin-inline: auto; text-align: center; }
+      main#top > section#reservas > div:first-child h2 { font-size: clamp(34px, 3.5vw, 46px); }
+      main#top > section#reservas > div:nth-child(2) { max-width: 720px; margin-inline: auto; width: 100%; }
+      main#top > section#ubicacion {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px; padding: 48px clamp(24px, 5vw, 72px);
+      }
+      main#top > section#ubicacion > div { min-height: 112px; justify-content: center; }
+      body > nav[aria-label="Acciones rápidas"] { display: none; }
+      body > footer { padding-inline: 24px !important; }
+    }
+    @media (min-width: 1200px) {
+      main#top > section:first-child { min-height: 660px; }
+    }
+    @media (min-width: 768px) and (max-width: 900px) {
+      main#top > section:first-child h1 { font-size: 46px; }
+      main#top > section:first-child > div:nth-child(2) img { height: 330px; }
+    }
+  </style>
+
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
 
