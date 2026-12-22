@@ -1,9 +1,22 @@
 (() => {
   "use strict";
   const allowed = new Set(["pedido_page_view", "add_to_cart", "view_cart", "begin_checkout"]);
+  const CONSENT_KEY = "soldenit_cookie_consent_v1";
+  const CONSENT_DAYS = 180;
+
+  function hasAnalyticsConsent() {
+    try {
+      const value = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+      return !!value?.analytics &&
+        Number.isFinite(value.updatedAt) &&
+        Date.now() - value.updatedAt <= CONSENT_DAYS * 86400000;
+    } catch {
+      return false;
+    }
+  }
 
   function track(eventName) {
-    if (!allowed.has(eventName)) return;
+    if (!allowed.has(eventName) || !hasAnalyticsConsent()) return;
     try {
       fetch("/api/analitica/evento", {
         method: "POST",
