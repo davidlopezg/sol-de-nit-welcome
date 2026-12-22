@@ -1,6 +1,9 @@
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171713">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/sol-de-nit.svg">
   <title>Pizzería Sol de Nit — Móvil</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="a38b43e1a4a1b023===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
@@ -310,6 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div role="tabpanel" id="panel-llevar" aria-labelledby="tab-llevar" tabindex="0" hidden class="booking-panel p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
           <a href="/pedido.html" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span><span>Hacer pedido online</span></a>
+          <button type="button" data-pwa-install class="w-full py-3 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-lg inline-flex items-center justify-center gap-2"><span class="material-symbols-outlined text-title-md" aria-hidden="true">install_mobile</span><span>Instalar app de pedidos</span></button>
           <a href="tel:972126404" class="w-full py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg inline-flex items-center justify-center gap-2">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
             <span class="font-mono">Llamar al 972 126 404</span>
@@ -500,4 +504,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-  <script src="/menu-live.js" defer></script>\n</body></html>
+  <script src="/menu-live.js" defer></script>\n  <script src="/pwa-install.js" defer></script>
+</body></html>

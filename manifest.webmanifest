@@ -1,0 +1,20 @@
+{
+  "id": "/pedido.html",
+  "name": "Sol de Nit · Pedidos",
+  "short_name": "Sol de Nit",
+  "description": "Haz tus pedidos para recoger en Sol de Nit.",
+  "lang": "es",
+  "start_url": "/pedido.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#171713",
+  "icons": [
+    {
+      "src": "/icons/sol-de-nit.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
