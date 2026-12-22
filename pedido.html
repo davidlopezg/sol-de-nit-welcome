@@ -211,6 +211,7 @@ checkoutForm.addEventListener("submit",async event=>{
   customerEmail:String(formData.get("customerEmail")||"").trim(),
   pickupAt:pickupAt.toISOString(),
   notes:String(formData.get("notes")||"").trim(),
+  analyticsConsent:(()=>{try{const c=JSON.parse(localStorage.getItem("soldenit_cookie_consent_v1")||"null");return !!c?.analytics&&Number.isFinite(c.updatedAt)&&Date.now()-c.updatedAt<=180*86400000;}catch{return false;}})(),
   items:entries.map(([productId,quantity])=>({productId,quantity}))
  };
  submitOrder.disabled=true;
