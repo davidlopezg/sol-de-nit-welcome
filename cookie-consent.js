@@ -97,11 +97,29 @@
   }
 
   function save(next) {
+    const wasAnalyticsEnabled = !!consent?.analytics;
     consent = { necessary: true, analytics: !!next.analytics, advertising: false, updatedAt: Date.now() };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(consent)); } catch {}
     settings.hidden = true;
     banner.hidden = true;
     manage.hidden = false;
+    if (analyticsReady && wasAnalyticsEnabled !== consent.analytics) {
+      window.gtag("consent", "update", {
+        analytics_storage: consent.analytics ? "granted" : "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+      });
+      if (!consent.analytics) {
+        document.cookie.split(";").forEach(cookie => {
+          const name = cookie.split("=")[0].trim();
+          if (name === "_ga" || name.startsWith("_ga_")) {
+            document.cookie = name + "=; Max-Age=0; path=/";
+            document.cookie = name + "=; Max-Age=0; path=/; domain=" + location.hostname;
+          }
+        });
+      }
+    }
     if (consent.analytics) loadAnalytics();
   }
 
