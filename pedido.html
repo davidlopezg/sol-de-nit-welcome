@@ -154,7 +154,12 @@ document.getElementById("cartLines").addEventListener("click",event=>{
  updateCart();
 });
 const backdrop=document.getElementById("backdrop");
-function openCart(){backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false");}
+function openCart(){
+ const entries=[...cart.entries()].filter(([id,q])=>q>0&&findProduct(id));
+ const value=entries.reduce((sum,[id,q])=>sum+Number(findProduct(id).price)*q,0);
+ if(entries.length)window.SolDeNitAnalytics?.track("view_cart",{currency:"EUR",value,items:entries.map(([id,quantity])=>({item_id:String(id),item_name:findProduct(id).name,price:Number(findProduct(id).price),quantity}))});
+ backdrop.classList.add("open");backdrop.setAttribute("aria-hidden","false");
+}
 function closeCart(){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true");}
 document.getElementById("openCart").addEventListener("click",openCart);
 document.getElementById("continue").addEventListener("click",openCart);
@@ -215,6 +220,7 @@ checkoutForm.addEventListener("submit",async event=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"No se ha podido registrar el pedido. Inténtalo de nuevo.");
   const number=result.order?.order_number;
+  window.SolDeNitAnalytics?.track("purchase",{transaction_id:number?String(number):undefined,currency:"EUR",value:checkoutValue});
   cart.clear();
   updateCart();
   checkoutForm.hidden=true;
@@ -257,6 +263,7 @@ renderProducts();
 updateCart();
 loadCatalog();
 </script>
+<script src="/cookie-consent.js" defer></script>
 <script src="/pwa-install.js" defer></script>
 </body>
 </html>
