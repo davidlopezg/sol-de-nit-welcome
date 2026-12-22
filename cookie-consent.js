@@ -129,6 +129,8 @@
     settings.hidden = false;
   }
 
+  window.SolDeNitCookies = { openSettings };
+
   banner.addEventListener("click", event => {
     const button = event.target.closest("[data-choice]");
     if (!button) return;
