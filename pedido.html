@@ -220,7 +220,7 @@ checkoutForm.addEventListener("submit",async event=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"No se ha podido registrar el pedido. Inténtalo de nuevo.");
   const number=result.order?.order_number;
-  window.SolDeNitAnalytics?.track("purchase",{transaction_id:number?String(number):undefined,currency:"EUR",value:checkoutValue});
+  window.SolDeNitAnalytics?.track("purchase",{transaction_id:number?String(number):undefined,currency:"EUR",value:checkoutValue,items:entries.map(([id,quantity])=>({item_id:String(id),item_name:findProduct(id).name,price:Number(findProduct(id).price),quantity}))});
   cart.clear();
   updateCart();
   checkoutForm.hidden=true;
