@@ -44,7 +44,7 @@
   banner.hidden = true;
   banner.innerHTML = `
     <strong>Tu privacidad importa</strong>
-    <p>Utilizamos almacenamiento técnico necesario para que la web funcione. Si lo autorizas, Google Analytics nos ayudará a entender el uso de la web. No activamos publicidad personalizada.</p>
+    <p>Utilizamos almacenamiento técnico necesario para que la web funcione. Si lo autorizas, mediremos de forma agregada algunas acciones de la web de pedidos y utilizaremos Google Analytics. No activamos publicidad personalizada.</p>
     <div class="sdn-actions">
       <button type="button" data-choice="reject">Rechazar opcionales</button>
       <button type="button" data-choice="settings">Configurar</button>
@@ -60,7 +60,7 @@
       <h2 id="sdn-cookie-title">Preferencias de privacidad</h2>
       <p>Las opciones técnicas son necesarias para prestar el servicio. Puedes cambiar tu decisión más adelante desde «Cookies».</p>
       <div class="choice"><div><strong>Técnicas / necesarias</strong><small>Seguridad, navegación y funcionamiento del pedido. Siempre activas.</small></div><input type="checkbox" checked disabled aria-label="Siempre activas"></div>
-      <div class="choice"><div><strong>Analítica</strong><small>Google Analytics 4. Solo se carga si das permiso.</small></div><input id="sdn-analytics-choice" type="checkbox"></div>
+      <div class="choice"><div><strong>Analítica</strong><small>Recuentos agregados de acciones de pedidos y Google Analytics 4. Solo se activan si das permiso.</small></div><input id="sdn-analytics-choice" type="checkbox"></div>
       <div class="choice"><div><strong>Publicidad personalizada</strong><small>No se utiliza actualmente en esta web.</small></div><input type="checkbox" disabled aria-label="No utilizada"></div>
       <div class="sdn-actions"><button type="button" data-save="reject">Rechazar opcionales</button><button type="button" data-save="save">Guardar selección</button><button type="button" class="primary" data-save="accept">Aceptar analítica</button></div>
     </section>`;
