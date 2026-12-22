@@ -12,6 +12,10 @@
     {
       "source": "/api/pedidos",
       "destination": "https://soldenit-web-admin.vercel.app/api/web-soldenit/pedidos"
+    },
+    {
+      "source": "/api/analitica/evento",
+      "destination": "https://soldenit-web-admin.vercel.app/api/web-soldenit/analitica/evento"
     }
   ]
 }
