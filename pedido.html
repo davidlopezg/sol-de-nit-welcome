@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/icons/sol-de-nit.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fbf8f1;--surface:#fffdf8;--ink:#171713;--muted:#77766f;--line:#e4ded2;--red:#b53c27;--blue:#123d60;--soft:#f1ece2;--u:clamp(0px,1vw,1px)}
 *{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.mono{font-family:"IBM Plex Mono",monospace}.serif{font-family:"Playfair Display",Georgia,serif}
@@ -32,6 +32,92 @@ main{max-width:1180px;margin:auto;padding:54px clamp(18px,5vw,64px) 140px}
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:var(--ink);color:white;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:680px){.install-app{font-size:10px;padding:8px 10px}.product{min-height:0}.product-content{padding:14px 16px 0}.top{height:60px;padding:0 16px}.top-right{gap:12px}.back{display:none}main{padding-top:35px}.intro{grid-template-columns:1fr;margin-bottom:26px}.intro h1{font-size:54px}.pickup-note{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;white-space:normal}.products{grid-template-columns:1fr}.product{min-height:156px;padding:17px}.product h3{font-size:19px}.sticky-cart{padding:10px 16px}.continue{padding:13px 18px}.drawer{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Identidad visual compartida con la portada: lino, carbón y coral. */
+:root{
+ --paper:#EFE8DC;
+ --surface:#F7F2E9;
+ --ink:#1E2023;
+ --muted:#625D55;
+ --line:#D5CABB;
+ --red:#F26B5B;
+ --blue:#1E2023;
+ --soft:#E9E0D3;
+}
+html,body{background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+h1,h2,.intro h1,.menu-head h2,.drawer h2,.cart-total,.drawer-total strong,.checkout-success h3{
+ font-family:"Playfair Display",Georgia,serif;font-weight:400;
+}
+.top{
+ background:var(--ink);color:var(--paper);border:0;
+ box-shadow:0 1px 0 #45494D;
+}
+.brand strong{font-family:"Playfair Display",Georgia,serif;color:var(--paper);font-weight:400}
+.brand small{color:#D5CABB}
+.sun{background:var(--red);color:var(--ink);border-radius:3px}
+.top-right{color:var(--paper)}
+.back{color:#D5CABB}
+.install-app{border-color:#55585B;color:var(--paper);border-radius:3px}
+.cart-pill{background:var(--red);border-color:var(--red);color:var(--ink);border-radius:3px;font-weight:600}
+.eyebrow{font-family:"IBM Plex Mono",monospace;color:#C94F43;letter-spacing:.13em}
+.intro h1{color:var(--ink);letter-spacing:-.035em;line-height:1.02}
+.intro p{font-family:"DM Sans",Arial,sans-serif;color:var(--muted);font-size:15px;line-height:1.7}
+.pickup-note{border-color:var(--line);font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+.pickup-note b{color:var(--ink);font-weight:500}
+.rule{background:var(--line)}
+.menu-head h2{color:var(--ink);font-size:32px}
+.menu-head span,.cart-count,.notice,.demo,.price,.drawer-total,.line-item small{
+ font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+}
+.menu-head span{color:var(--muted);letter-spacing:.08em}
+.tab{font-family:"DM Sans",Arial,sans-serif;border-color:var(--line);background:transparent;color:var(--muted);border-radius:3px;font-weight:600}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.product{background:var(--surface);border-color:var(--line);border-radius:3px;min-height:0}
+.product:hover{border-color:#B9AFA0;transform:translateY(-2px)}
+.product-photo{background:var(--soft)}
+.product h3{font-family:"DM Sans",Arial,sans-serif;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.price{font-size:12px;color:#C94F43;font-weight:500}
+.product p{font-family:"DM Sans",Arial,sans-serif;font-size:13px;line-height:1.6;color:var(--muted)}
+.add{border-radius:3px;border-color:var(--ink);color:var(--ink)}
+.add:hover{background:var(--red);border-color:var(--red);color:var(--ink)}
+.notice{background:var(--ink);border:0;border-left:3px solid var(--red);color:var(--paper);padding:14px 16px;letter-spacing:.025em}
+.sticky-cart{background:rgba(30,32,35,.97);border-color:#45494D;color:var(--paper)}
+.cart-count{color:#D5CABB;letter-spacing:.04em}
+.cart-total{color:var(--paper)}
+.continue{background:var(--red);color:var(--ink);border-radius:3px;font-family:"DM Sans",Arial,sans-serif;font-weight:700;letter-spacing:.01em}
+.continue:disabled{opacity:.5}
+.drawer{background:var(--paper);color:var(--ink)}
+.drawer-head{border-color:var(--line)}
+.drawer h2{font-size:34px}
+.close{border-radius:3px;border-color:var(--line);color:var(--ink)}
+.line-item{border-color:var(--line)}
+.line-item strong{font-family:"DM Sans",Arial,sans-serif;font-weight:600}
+.line-item small{color:var(--muted)}
+.qty button{border-radius:3px;border-color:var(--line);color:var(--ink)}
+.drawer-total{border-color:var(--line);color:var(--muted)}
+.drawer-total strong{color:var(--ink)}
+.checkout-form{border-color:var(--line)}
+.checkout-form label{font-family:"DM Sans",Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.checkout-form input,.checkout-form textarea{background:var(--surface);border-color:var(--line);border-radius:3px;font-family:"DM Sans",Arial,sans-serif;font-size:14px;color:var(--ink)}
+.checkout{background:var(--red);color:var(--ink);border-radius:3px;font-family:"DM Sans",Arial,sans-serif;font-weight:700}
+.checkout:disabled{opacity:.5}
+.checkout-error{background:#F8DDD7;color:#842F27;border-radius:3px}
+.checkout-success h3{font-family:"Playfair Display",Georgia,serif}
+.checkout-success p{font-family:"DM Sans",Arial,sans-serif;color:var(--muted)}
+.demo{color:var(--muted);font-size:10px}
+.toast{background:var(--ink);color:var(--paper);border:1px solid #45494D;border-radius:3px}
+body>footer{
+ background:var(--ink)!important;color:#D5CABB!important;border-color:#45494D!important;
+ font-family:"DM Sans",Arial,sans-serif!important;
+}
+body>footer a,body>footer button{color:var(--paper)!important}
+@media(max-width:680px){
+ .intro h1{font-size:clamp(48px,13vw,58px);line-height:1.03;letter-spacing:-.035em}
+ .product{border-radius:3px}
+ .product h3{font-size:16px}
+ .sticky-cart{padding:10px 16px}
+}
+
 </style>
 </head>
 <body>

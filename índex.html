@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171713">
+  <meta name="theme-color" content="#1E2023">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/sol-de-nit.svg">
   <title>Pizzería Sol de Nit — La Selva de Mar</title>
@@ -13,40 +13,40 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'light-primary': '#B53C27',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#D84A32',
-        'light-on-primary-container': '#0F0F0F',
-        'light-secondary': '#00345F',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#1D4B7A',
-        'light-on-secondary-container': '#93BBF1',
-        'light-tertiary': '#D84A32',
-        'light-on-tertiary': '#0F0F0F',
-        'light-tertiary-container': '#F5E5DF',
-        'light-on-tertiary-container': '#701000',
+        'light-primary': '#F26B5B',
+        'light-on-primary': '#1E2023',
+        'light-primary-container': '#F26B5B',
+        'light-on-primary-container': '#1E2023',
+        'light-secondary': '#1E2023',
+        'light-on-secondary': '#EFE8DC',
+        'light-secondary-container': '#34383D',
+        'light-on-secondary-container': '#EFE8DC',
+        'light-tertiary': '#F26B5B',
+        'light-on-tertiary': '#1E2023',
+        'light-tertiary-container': '#F8D3CC',
+        'light-on-tertiary-container': '#1E2023',
         'light-error': '#BA1A1A',
         'light-on-error': '#FFFFFF',
         'light-error-container': '#FFDAD6',
         'light-on-error-container': '#93000A',
-        'light-background': '#FBF8F1',
-        'light-on-background': '#171713',
-        'light-surface': '#FBF8F1',
-        'light-surface-dim': '#E6E1D6',
-        'light-surface-bright': '#FBF8F1',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F1E8',
-        'light-surface-container': '#EFEAE0',
-        'light-surface-container-high': '#E6E1D6',
-        'light-surface-container-highest': '#DDD7CA',
-        'light-on-surface': '#171713',
-        'light-surface-variant': '#E6E1D6',
-        'light-on-surface-variant': '#2F2E29',
-        'light-outline': '#55534B',
-        'light-outline-variant': '#D5CFC2',
-        'light-inverse-surface': '#171713',
-        'light-inverse-on-surface': '#FBF8F1',
-        'light-inverse-primary': '#E8A08C',
+        'light-background': '#EFE8DC',
+        'light-on-background': '#1E2023',
+        'light-surface': '#EFE8DC',
+        'light-surface-dim': '#DED5C8',
+        'light-surface-bright': '#F7F2E9',
+        'light-surface-container-lowest': '#F7F2E9',
+        'light-surface-container-low': '#E9E0D3',
+        'light-surface-container': '#E5DCCE',
+        'light-surface-container-high': '#DED5C8',
+        'light-surface-container-highest': '#D5CABB',
+        'light-on-surface': '#1E2023',
+        'light-surface-variant': '#DED5C8',
+        'light-on-surface-variant': '#494640',
+        'light-outline': '#70695F',
+        'light-outline-variant': '#D5CABB',
+        'light-inverse-surface': '#1E2023',
+        'light-inverse-on-surface': '#EFE8DC',
+        'light-inverse-primary': '#F7A195',
         'dark-primary': '#B53C27',
         'dark-on-primary': '#FFFFFF',
         'dark-primary-container': '#87210C',
@@ -100,11 +100,11 @@ globalThis.tailwind.config = {
         'page-margin': '20px',
       },
       fontFamily: {
-        'display': ['"Playfair Display"', 'serif'],
-        'headline': ['"Playfair Display"', 'serif'],
-        'title': ['"Playfair Display"', 'serif'],
-        'body': ['"Bodoni Moda"', 'sans-serif'],
-        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+        'headline': ['"Playfair Display"', 'Georgia', 'serif'],
+        'title': ['"DM Sans"', 'Arial', 'sans-serif'],
+        'body': ['"DM Sans"', 'Arial', 'sans-serif'],
+        'label': ['"DM Sans"', 'Arial', 'sans-serif'],
         'mono': ['"IBM Plex Mono"', 'monospace'],
       },
       fontSize: {
@@ -118,10 +118,10 @@ globalThis.tailwind.config = {
         'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
         'body-md': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
         'body-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '500' }],
-        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.87px', fontWeight: '500' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.87px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.65px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '120ms',
@@ -143,8 +143,9 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -218,6 +219,126 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
 
+
+  <style id="sol-de-nit-lino-coral-redesign">
+    :root {
+      --sn-charcoal: #1E2023;
+      --sn-linen: #EFE8DC;
+      --sn-coral: #F26B5B;
+      --sn-ink-soft: #494640;
+      --sn-line: #D5CABB;
+    }
+    html { background: var(--sn-linen); }
+    body { background: var(--sn-linen) !important; color: var(--sn-charcoal) !important; }
+    body > header {
+      background: var(--sn-charcoal) !important;
+      color: var(--sn-linen) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    body > header > div { min-height: 76px; }
+    body > header a span.bg-light-primary { background: var(--sn-coral) !important; color: var(--sn-charcoal) !important; }
+    body > header .font-headline { color: var(--sn-linen) !important; letter-spacing: -.025em; }
+    body > header .font-mono { color: #D5CABB !important; }
+    body > header [role="group"] { background: transparent !important; border: 1px solid #55585B !important; }
+    body > header .lang-btn { color: #D5CABB !important; border-radius: 2px !important; }
+    body > header .lang-btn[aria-pressed="true"] { background: var(--sn-coral) !important; color: var(--sn-charcoal) !important; }
+    main#top > section:first-child { padding-top: clamp(36px, 6vw, 82px); }
+    main#top > section:first-child h1 { color: var(--sn-charcoal) !important; font-weight: 400; }
+    main#top > section:first-child h1 em,
+    main#top > section:first-child h1 strong { color: var(--sn-coral) !important; }
+    main#top > section:first-child p,
+    main#top > section#terraza p { color: var(--sn-ink-soft) !important; }
+    main#top > section:first-child > div:first-child > div:first-child {
+      background: transparent !important; border: 0 !important; padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    main#top > section:first-child > div:first-child > div:first-child span:first-child { color: var(--sn-coral) !important; }
+    main#top > section:first-child > div:nth-child(2) {
+      border: 0 !important; border-radius: 3px !important; background: transparent !important;
+    }
+    main#top > section:first-child > div:nth-child(2) img {
+      border-radius: 3px !important; min-height: 280px; object-position: center;
+    }
+    main#top > section:first-child > div:nth-child(2) > div {
+      background: var(--sn-charcoal) !important; color: var(--sn-linen) !important;
+      border: 0 !important;
+    }
+    main#top > section:first-child > div:nth-child(2) > div span { color: var(--sn-linen) !important; }
+    main#top > section:first-child > div:nth-child(2) > div span:last-child { color: var(--sn-coral) !important; }
+    a[href="#reservas"].bg-light-primary,
+    button.bg-light-primary,
+    .booking-tab.bg-light-primary,
+    #panel-mesa button[type="submit"] {
+      background: var(--sn-coral) !important; color: var(--sn-charcoal) !important;
+      border: 1px solid var(--sn-coral) !important; border-radius: 3px !important;
+      transition: background .18s ease, color .18s ease;
+    }
+    a[href="/pedido.html"].bg-light-secondary,
+    #panel-llevar a.bg-light-primary,
+    #panel-llevar a.bg-light-secondary {
+      background: var(--sn-charcoal) !important; color: var(--sn-linen) !important;
+      border-radius: 3px !important;
+    }
+    #carta {
+      background: #E9E0D3 !important; border-color: var(--sn-line) !important;
+    }
+    #carta h2, #terraza h2, #reservas h2 { color: var(--sn-charcoal) !important; }
+    #carta p, #reservas p { color: var(--sn-ink-soft) !important; }
+    #terraza > div { border: 0 !important; border-radius: 3px !important; }
+    #terraza img { border-radius: 3px !important; }
+    #reservas { background: var(--sn-charcoal) !important; border-color: var(--sn-charcoal) !important; }
+    #reservas h2, #reservas > div:first-child p { color: var(--sn-linen) !important; }
+    #reservas .booking-tab { border-radius: 2px !important; }
+    #reservas .booking-tab[aria-selected="true"] { background: var(--sn-coral) !important; color: var(--sn-charcoal) !important; }
+    #reservas .booking-tab[aria-selected="false"] { color: var(--sn-linen) !important; }
+    #reservas [role="tablist"] { background: #34383D !important; border-color: #55585B !important; border-radius: 3px !important; }
+    #reservas .booking-panel { background: var(--sn-linen) !important; border: 0 !important; border-radius: 3px !important; }
+    #ubicacion > div { background: #E9E0D3 !important; border-color: var(--sn-line) !important; border-radius: 3px !important; }
+    #ubicacion span { color: var(--sn-charcoal) !important; }
+    body > nav[aria-label="Acciones rápidas"] {
+      background: var(--sn-charcoal) !important; border-color: #45494D !important;
+    }
+    body > nav[aria-label="Acciones rápidas"] a { color: var(--sn-linen) !important; }
+    body > nav[aria-label="Acciones rápidas"] a:nth-child(2) { color: var(--sn-coral) !important; }
+    body > footer {
+      background: var(--sn-charcoal) !important; color: #D5CABB !important;
+      border-color: #45494D !important; padding: 30px 18px !important;
+    }
+    body > footer a, body > footer button { color: var(--sn-linen) !important; }
+    input, select { border-radius: 3px !important; border-color: var(--sn-line) !important; }
+    @media (min-width: 768px) {
+      body > header > div { max-width: 1280px; }
+      body > header { position: sticky; }
+      main#top > section:first-child { min-height: 600px; }
+      main#top > section#reservas { padding-block: 80px; }
+    }
+    /* Sistema tipográfico: editorial para titulares, sans legible para lectura y mono solo para datos. */
+    body { font-family: "DM Sans", Arial, sans-serif !important; }
+    h1, h2, h3, .font-display, .font-headline {
+      font-family: "Playfair Display", Georgia, serif !important;
+      font-weight: 400 !important;
+      font-optical-sizing: auto;
+    }
+    .font-title, .font-body, .font-label {
+      font-family: "DM Sans", Arial, sans-serif !important;
+    }
+    .font-title { font-weight: 600; }
+    .font-label { font-weight: 600; letter-spacing: .075em; }
+    .font-mono {
+      font-family: "IBM Plex Mono", monospace !important;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 640px) {
+      main#top > section:first-child h1 { line-height: 1.04; letter-spacing: -.035em; }
+      #carta h2, #terraza h2, #reservas h2 { line-height: 1.12; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
 
@@ -262,7 +383,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC13_LU4za2DYSzlUXuLkO3gAspwsPQllxqTgnpIXMPipJ9TWpyHv-Y0XQADeHqYpDZJ_DXOhGH1pwvfUgkAS96quFgBp1KfwbN_t1uP0BEc2Qx8BvR-Yjpz1xnqFQkSYtX9dGITuhWOZO-t_jKoE2B975mCAQlvpLLoVxSOBC0gnaZrKNqSZvwL7i7sZ_I5ziukrkK7RAlxLKhdNGp9enmeD2mrDrlZUEMthV1mHmKwCxBVdaFvXjf" alt="Pizza artesanal recién horneada con burrata y albahaca" class="w-full h-56 object-cover" data-stitch-original-src="d9191d2b987783aa===../../images/hero_pizza_oven.jpg">
+        <img src="https://images.pexels.com/photos/6223186/pexels-photo-6223186.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Pizza artesanal recién horneada con burrata y albahaca" class="w-full h-56 object-cover">
         <div class="px-gutter-md py-2.5 flex items-center justify-between bg-light-surface-container-lowest border-t border-light-outline-variant">
           <span class="font-body text-body-sm text-light-on-surface">C/ Sant Esteve, 11</span>
           <span class="font-mono text-mono-sm text-light-primary">@soldenitsm</span>
@@ -297,7 +418,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Terrace Story -->
     <section id="terraza" class="px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
       <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8zBthlW0Bw65N67ysEJLRmmdpLp64A6Dd8I6kU-o6K2s8kzhC--4kF6B8Gj7-fnRzAN3UAQgzDX9bvqwZdbaO7kfvIGHUviq5aCcc94fgRzULb4i8vzQ9zFsChUnMrYJOXVRpA4pMffrTGcv6yvyCAdYY14tDN0zPh_z1WNtETRubTV0X6oAqQ1zkfcwmcIOt7dycEXpc9XapaFDQtuXbx1SfZqgaOaQXRTKTxevLseapq9NykaPVMY46sQJY" alt="Terraza nocturna en La Selva de Mar" class="w-full h-52 object-cover" data-stitch-original-src="fad354ce8deaefb6===../../images/terrace_village_night.jpg">
+        <img src="https://images.pexels.com/photos/18823966/pexels-photo-18823966.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Terraza nocturna en La Selva de Mar" class="w-full h-52 object-cover">
       </div>
       <h2 data-i18n="terraceTitle" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Una terraza tranquila a dos minutos del mar</h2>
       <p data-i18n="terraceBody" class="font-body text-body-md text-light-on-surface-variant text-pretty">
