@@ -100,11 +100,11 @@ globalThis.tailwind.config = {
         'page-margin': '20px',
       },
       fontFamily: {
-        'display': ['"Playfair Display"', 'serif'],
-        'headline': ['"Playfair Display"', 'serif'],
-        'title': ['"Playfair Display"', 'serif'],
-        'body': ['"Bodoni Moda"', 'sans-serif'],
-        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+        'headline': ['"Playfair Display"', 'Georgia', 'serif'],
+        'title': ['"DM Sans"', 'Arial', 'sans-serif'],
+        'body': ['"DM Sans"', 'Arial', 'sans-serif'],
+        'label': ['"DM Sans"', 'Arial', 'sans-serif'],
         'mono': ['"IBM Plex Mono"', 'monospace'],
       },
       fontSize: {
@@ -118,10 +118,10 @@ globalThis.tailwind.config = {
         'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
         'body-md': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
         'body-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '500' }],
-        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.87px', fontWeight: '500' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.87px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.65px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '120ms',
@@ -143,8 +143,9 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -311,6 +312,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       body > header { position: sticky; }
       main#top > section:first-child { min-height: 600px; }
       main#top > section#reservas { padding-block: 80px; }
+    }
+    /* Sistema tipográfico: editorial para titulares, sans legible para lectura y mono solo para datos. */
+    body { font-family: "DM Sans", Arial, sans-serif !important; }
+    h1, h2, h3, .font-display, .font-headline {
+      font-family: "Playfair Display", Georgia, serif !important;
+      font-weight: 400 !important;
+      font-optical-sizing: auto;
+    }
+    .font-title, .font-body, .font-label {
+      font-family: "DM Sans", Arial, sans-serif !important;
+    }
+    .font-title { font-weight: 600; }
+    .font-label { font-weight: 600; letter-spacing: .075em; }
+    .font-mono {
+      font-family: "IBM Plex Mono", monospace !important;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 640px) {
+      main#top > section:first-child h1 { line-height: 1.04; letter-spacing: -.035em; }
+      #carta h2, #terraza h2, #reservas h2 { line-height: 1.12; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
